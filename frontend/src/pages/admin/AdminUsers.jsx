@@ -37,9 +37,7 @@ export default function AdminUsers() {
         <h1 className="text-2xl font-bold text-brand-600 font-display">
           Users
         </h1>
-        <p className="text-surface-500 text-sm mt-0.5">
-          Manage all registered users
-        </p>
+        <p className="text-regular mt-0.5">Manage all registered users</p>
       </div>
 
       <div className="relative max-w-sm">
@@ -114,7 +112,7 @@ export default function AdminUsers() {
                           </span>
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-surface-600">{u.email}</td>
+                      <td className="px-4 py-3 text-surface-500">{u.email}</td>
                       <td className="px-4 py-3 text-surface-500">
                         {u.phone || "—"}
                       </td>
@@ -129,7 +127,7 @@ export default function AdminUsers() {
                       </td>
                       <td className="px-4 py-3">
                         <span
-                          className={`badge ${u.is_active ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}
+                          className={`badge ${u.is_active ? "bg-green-100 text-green-600" : "bg-red-100 text-red-600"}`}
                         >
                           {u.is_active ? "Active" : "Inactive"}
                         </span>
@@ -199,13 +197,13 @@ export default function AdminUsers() {
         {selected && (
           <div className="space-y-4">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 bg-brand-100 rounded-2xl flex items-center justify-center">
-                <span className="text-brand-700 font-bold text-xl">
+              <div className="w-10 h-10 bg-brand-100 rounded-full flex items-center justify-center">
+                <span className="text-brand-600 font-semibold text-lg">
                   {selected.full_name?.[0]?.toUpperCase()}
                 </span>
               </div>
               <div>
-                <p className="font-bold text-surface-900 text-lg">
+                <p className="font-semibold text-surface-900 text-md">
                   {selected.full_name}
                 </p>
                 <p className="text-surface-500 text-sm">{selected.email}</p>
@@ -221,10 +219,10 @@ export default function AdminUsers() {
                 ["Bookings", selected.booking_count],
               ].map(([k, v]) => (
                 <div key={k} className="bg-surface-50 rounded-xl p-3">
-                  <p className="text-xs text-surface-400 uppercase tracking-wide font-semibold">
+                  <p className="text-sm text-surface-900 font-medium tracking-wide">
                     {k}
                   </p>
-                  <p className="font-semibold text-surface-900 mt-0.5 capitalize">
+                  <p className="font-base text-surface-500 text-sm mt-0.5 break-all">
                     {String(v)}
                   </p>
                 </div>

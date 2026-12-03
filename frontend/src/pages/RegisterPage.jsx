@@ -7,8 +7,8 @@ import toast from "react-hot-toast";
 import LoadingSpinner from "../components/common/LoadingSpinner";
 
 const perks = [
+  "No more waiting in line",
   "Track all your requests online",
-  "Book PC slots in advance",
   "Upload documents securely",
   "Get status notifications",
 ];
@@ -52,48 +52,9 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-surface-900 via-brand-900 to-surface-800 flex items-center justify-center px-4 py-4">
-      <div className="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-2 gap-10 animate-slide-up">
+    <div className="min-h-screen bg-gradient-to-br from-brand-800 via-brand-500 to-brand-600 flex items-center justify-center px-4 py-4">
+      <div className="w-full max-w-lg grid grid-cols-1 lg:grid-cols-2 lg:max-w-4xl gap-16 animate-slide-up">
         {/* Left panel */}
-        <div className="hidden lg:flex flex-col justify-center">
-          <Link to="/" className="inline-flex items-center gap-2.5 mb-10">
-            <div className="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center shadow-brand">
-              <Wifi size={20} className="text-white" />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-bold text-lg leading-4 text-white font-display">
-                Shaurya
-              </span>
-              <span className="text-xs leading-none text-brand-600 ">
-                eServices
-              </span>
-            </div>
-          </Link>
-          <h1 className="text-4xl font-extrabold text-white font-display leading-tight mb-4">
-            Your digital services,
-            <br />
-            <span className="text-brand-300">simplified.</span>
-          </h1>
-          <p className="text-surface-200 mb-8">
-            Create a free account and manage all your cyber café needs from one
-            dashboard.
-          </p>
-          <ul className="space-y-3">
-            {perks.map((p) => (
-              <li
-                key={p}
-                className="flex items-center gap-3 text-surface-200 text-sm"
-              >
-                <CheckCircle
-                  size={16}
-                  className="text-green-400 flex-shrink-0"
-                />
-                {p}
-              </li>
-            ))}
-          </ul>
-        </div>
-
         {/* Form */}
         <div>
           <div className="text-center mb-6 lg:hidden">
@@ -114,11 +75,11 @@ export default function RegisterPage() {
 
           <div className="bg-white rounded-2xl shadow-2xl p-8">
             <div className="mb-6 text-center">
-              <h2 className="text-2xl font-bold text-brand-600 font-display">
+              <h2 className="text-2xl font-semibold text-brand-500 font-display">
                 Create account
               </h2>
-              <p className="text-surface-500 text-sm mt-1">
-                Free forever. No credit card required.
+              <p className="text-regular mt-1">
+                Enter your details below to get started
               </p>
             </div>
 
@@ -130,7 +91,7 @@ export default function RegisterPage() {
                   name="full_name"
                   value={form.full_name}
                   onChange={handleChange}
-                  placeholder="Rahul Kumar"
+                  placeholder="Uttam Kumar"
                   required
                   className="input"
                 />
@@ -204,7 +165,7 @@ export default function RegisterPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="btn-primary w-full justify-center py-3 text-base mt-2"
+                className="btn-primary w-full justify-center"
               >
                 {loading ? (
                   <>
@@ -219,17 +180,59 @@ export default function RegisterPage() {
             </form>
 
             <div className="pt-5 border-t border-surface-100 text-center">
-              <p className="text-sm text-surface-500">
+              <p className="text-light">
                 Already have an account?{" "}
                 <Link
                   to="/login"
-                  className="text-brand-600 font-semibold hover:underline"
+                  className="text-brand-500 font-medium hover:underline"
                 >
                   Sign in
                 </Link>
               </p>
             </div>
           </div>
+        </div>
+
+        {/* Right panel */}
+        <div className="hidden lg:flex flex-col justify-center">
+          <div className="flex justify-left mb-5">
+            <Link to="/" className="flex items-center gap-2.5 ">
+              <div className="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center shadow-brand">
+                <Wifi size={20} className="text-white" />
+              </div>
+              <div className="flex flex-col gap-0.5">
+                <span className="font-semibold text-lg leading-4 text-white font-display">
+                  Shaurya
+                </span>
+                <span className="text-xs leading-none text-brand-300 ">
+                  eServices
+                </span>
+              </div>
+            </Link>
+          </div>
+          <h1 className="text-4xl font-extrabold text-white font-display leading-tight mb-4">
+            Your digital services,
+            <br />
+            <span className="text-orange-500">simplified.</span>
+          </h1>
+          <p className="text-surface-200 mb-3">
+            Create a free account and manage all your cyber café needs from one
+            dashboard.
+          </p>
+          <ul className="space-y-3">
+            {perks.map((p) => (
+              <li
+                key={p}
+                className="flex items-center gap-3 text-surface-200 text-sm"
+              >
+                <CheckCircle
+                  size={16}
+                  className="text-white flex-shrink-0"
+                />
+                {p}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </div>

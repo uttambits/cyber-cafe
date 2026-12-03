@@ -95,12 +95,10 @@ function StepEmail({ onSuccess }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="text-center mb-2">
-        <h2 className="text-xl font-bold text-surface-500 font-display">
+        <h2 className="text-xl font-semibold text-brand-500 font-display">
           Forgot your password?
         </h2>
-        <p className="text-surface-400 text-sm mt-1.5">
-          Enter your registered email. 
-        </p>
+        <p className="text-regular mt-1.5">Enter your registered email.</p>
       </div>
 
       <div>
@@ -119,7 +117,7 @@ function StepEmail({ onSuccess }) {
       <button
         type="submit"
         disabled={loading}
-        className="btn-primary w-full justify-center py-3"
+        className="btn-primary w-full justify-center"
       >
         {loading ? (
           <>
@@ -212,12 +210,10 @@ function StepOTP({ email, onSuccess, onBack }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="text-center mb-2">
-        <h2 className="text-xl font-bold text-surface-500 font-display">
+        <h2 className="text-xl font-semibold text-brand-500 font-display">
           Check your inbox
         </h2>
-        <p className="text-surface-400 text-sm mt-1.5">
-          We sent a 6-digit OTP to
-        </p>
+        <p className="text-regular mt-1.5">We sent a 6-digit OTP to</p>
         <p className="font-semibold text-surface-400 text-sm">{email}</p>
       </div>
 
@@ -249,7 +245,7 @@ function StepOTP({ email, onSuccess, onBack }) {
       <button
         type="submit"
         disabled={loading}
-        className="btn-primary w-full justify-center py-3"
+        className="btn-primary w-full justify-center"
       >
         {loading ? (
           <>
@@ -357,10 +353,10 @@ function StepNewPassword({ resetToken, onSuccess }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="text-center mb-2">
-        <h2 className="text-xl font-bold text-surface-500 font-display">
+        <h2 className="text-xl font-semibold text-brand-500 font-display">
           Set new password
         </h2>
-        <p className="text-surface-400 text-sm mt-1.5">
+        <p className="text-regular mt-1.5">
           Choose a strong password you haven't used before.
         </p>
       </div>
@@ -439,7 +435,7 @@ function StepNewPassword({ resetToken, onSuccess }) {
       <button
         type="submit"
         disabled={loading || (form.confirm && form.password !== form.confirm)}
-        className="btn-primary w-full justify-center py-3"
+        className="btn-primary w-full justify-center"
       >
         {loading ? (
           <>
@@ -486,8 +482,8 @@ export default function ForgotPasswordPage() {
   const [resetToken, setResetToken] = useState("");
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-surface-900 via-brand-900 to-surface-800 flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md animate-slide-up">
+    <div className="min-h-screen bg-gradient-to-br from-brand-800 via-brand-500 to-brand-600 flex items-center justify-center px-4 py-4">
+      <div className="w-full max-w-lg grid grid-cols-1 lg:grid-cols-2 lg:max-w-4xl gap-16 animate-slide-up">
         <div className="bg-white rounded-2xl shadow-2xl p-8">
           {step < 4 && <StepIndicator current={step} />}
 
@@ -518,7 +514,7 @@ export default function ForgotPasswordPage() {
           {step === 4 && <StepSuccess />}
 
           {step < 4 && (
-            <div className="mt-6 pt-5 border-t border-surface-100 text-center">
+            <div className="pt-5 border-t border-surface-100 text-center">
               <Link
                 to="/login"
                 className="text-sm text-surface-500 hover:text-brand-600 transition-colors"
@@ -527,6 +523,16 @@ export default function ForgotPasswordPage() {
               </Link>
             </div>
           )}
+        </div>
+        {/* Right panel */}
+        <div className="hidden lg:flex flex-col justify-center">
+          <div>
+            <img
+              src="/images/forgot.svg"
+              alt="Welcome-image"
+              className=" object-cover"
+            />
+          </div>
         </div>
       </div>
     </div>

@@ -31,55 +31,55 @@ const features = [
     icon: Printer,
     title: "Document Printing",
     desc: "B&W and color printing with high quality laser printers",
-    color: "bg-blue-50 text-blue-600",
+    color: "bg-blue-50 text-blue-500",
   },
   {
     icon: ScanLine,
     title: "Scanning Services",
     desc: "Scan to PDF, JPG up to 600 DPI resolution",
-    color: "bg-purple-50 text-purple-600",
+    color: "bg-purple-50 text-purple-500",
   },
   {
     icon: FileText,
     title: "Form Filling",
     desc: "Expert help with government and official forms",
-    color: "bg-orange-50 text-orange-600",
+    color: "bg-orange-50 text-orange-500",
   },
   {
     icon: Monitor,
     title: "PC Rental",
     desc: "Comfortable, high-speed computers by the hour",
-    color: "bg-brand-50 text-brand-600",
+    color: "bg-brand-50 text-brand-500",
   },
   {
     icon: Camera,
     title: "Passport Photos",
     desc: "Professional ID photos in standard sizes",
-    color: "bg-pink-50 text-pink-600",
+    color: "bg-pink-50 text-pink-500",
   },
   {
     icon: Copy,
     title: "Photocopying",
     desc: "Fast copies of documents, IDs and certificates",
-    color: "bg-green-50 text-green-600",
+    color: "bg-green-50 text-green-500",
   },
   {
     icon: HandCoins,
     title: "Money deposit/withdraw",
-    desc: "Money withdraw/deposit by aadhar, mobile and account no.",
-    color: "bg-rose-50 text-rose-600",
+    desc: "Money withdraw/deposit by Aadhaar, mobile and account no.",
+    color: "bg-rose-50 text-rose-500",
   },
   {
     icon: Camera,
     title: "Passport & License",
     desc: "Government Id's like Passport and license issues",
-    color: "bg-teal-50 text-teal-600",
+    color: "bg-teal-50 text-teal-500",
   },
   {
     icon: Fingerprint,
     title: "Aadhaar updating",
     desc: "Updating — name, address, DOB, and mobile number.",
-    color: "bg-fuchsia-50 text-fuchsia-600",
+    color: "bg-fuchsia-50 text-fuchsia-500",
   },
 ];
 
@@ -139,58 +139,66 @@ export default function HomePage() {
 
   return (
     <div className="animate-fade-in">
-      <section className="relative overflow-hidden bg-gradient-to-br from-surface-900 via-brand-900 to-surface-900 text-white py-24 px-4">
-        <div className="relative max-w-5xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur border border-white/20 rounded-full px-4 py-1.5 text-sm font-medium mb-6">
-            <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse-slow" />
-            Open Now · 8 AM – 8 PM Daily
-          </div>
-          <h1 className="text-5xl md:text-7xl font-extrabold font-display leading-tight mb-6">
-            Your Smart
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-brand-300 to-accent-220">
-              Cyber Café
-            </span>
-          </h1>
-          <p className="text-xl text-surface-300 max-w-2xl mx-auto mb-10 leading-relaxed">
-            Printing, scanning, form filling, PC rental — all in one place. Book
-            online, track your requests, and skip the queue.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              to="/services"
-              className="btn-primary self-center text-base px-8 py-3.5 shadow-brand"
-            >
-              Explore Services <ArrowRight size={18} />
-            </Link>
-            {!isAuthenticated && (
+      {/* <section className="relative overflow-hidden text-white py-24 px-4"> */}
+      <section className="relative min-h-[90vh] flex items-center overflow-hidden bg-gradient-to-br from-brand-800 via-brand-600 to-brand-700 text-white py-24 px-4">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-10 animate-slide-up">
+          <div className="max-w-5xl mx-auto text-center">
+            <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur border border-white/20 rounded-full px-4 py-1.5 text-xs font-medium mb-6">
+              <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse-slow" />
+              Open Now · 8 AM – 8 PM Daily
+            </div>
+            <p className="text-md text-surface-50 max-w-2xl mx-auto mb-4 leading-relaxed">
+              Welcome to the Shaurya eservices
+            </p>
+            <h1 className="text-5xl md:text-7xl font-extrabold font-display leading-tight mb-6">
+              Your Smart
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-orange-500">
+                Cyber Café
+              </span>
+            </h1>
+            <p className="text-md text-surface-50 max-w-2xl mx-auto leading-relaxed">
+              Printing, scanning, form filling, PC rental — all in one place.
+            </p>
+            <p className="text-md text-surface-100 max-w-2xl mx-auto mb-10 leading-relaxed">
+              Book online, track your requests, and skip the queue.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
-                to="/register"
-                className="btn-outline self-center text-base px-8 py-3.5 border-white/30 text-white hover:bg-white/10"
+                to="/services"
+                className="btn-primary self-center text-base shadow-brand"
               >
-                Create Free Account
+                Explore Services <ArrowRight size={18} />
               </Link>
-            )}
-            {isAuthenticated && (
-              <Link
-                to="/booking"
-                className="btn-outline self-center text-base px-8 py-3.5 border-white/30 text-white hover:bg-white/10"
-              >
-                Book a PC Slot
-              </Link>
-            )}
-          </div>
-          <div className="flex flex-wrap gap-6 justify-center mt-12 text-sm text-surface-100">
-            {[
-              "10+ Years of Service",
-              "10,000+ Happy Customers",
-              "100 % Satisfaction",
-              "Fast Turnaround",
-            ].map((b) => (
-              <div key={b} className="flex items-center gap-1.5">
-                <CheckCircle size={14} className="text-green-400" />
-                {b}
-              </div>
-            ))}
+              {!isAuthenticated && (
+                <Link
+                  to="/register"
+                  className="btn-danger self-center text-base border-white/30 text-white hover:bg-white/10"
+                >
+                  Create Free Account
+                </Link>
+              )}
+              {isAuthenticated && (
+                <Link
+                  to="/booking"
+                  className="btn-danger self-center text-base border-white/30 text-white hover:bg-white/10"
+                >
+                  Book a PC Slot
+                </Link>
+              )}
+            </div>
+            {/* <div className="flex flex-wrap gap-6 justify-center mt-12 text-sm text-surface-100">
+              {[
+                "10+ Years of Service",
+                "10,000+ Happy Customers",
+                "100 % Satisfaction",
+                "Fast Turnaround",
+              ].map((b) => (
+                <div key={b} className="flex items-center gap-1.5">
+                  <CheckCircle size={14} className="text-green-400" />
+                  {b}
+                </div>
+              ))}
+            </div> */}
           </div>
         </div>
       </section>
@@ -215,12 +223,10 @@ export default function HomePage() {
                   <Icon size={20} />
                 </div>
                 <div>
-                  <h3 className="font-bold text-surface-900 mb-1 group-hover:text-brand-600 transition-colors">
+                  <h3 className="text-heading mb-1 group-hover:text-brand-500 transition-colors">
                     {title}
                   </h3>
-                  <p className="text-sm text-surface-500 leading-relaxed">
-                    {desc}
-                  </p>
+                  <p className="text-regular">{desc}</p>
                 </div>
               </div>
             ))}
@@ -244,13 +250,11 @@ export default function HomePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {steps.map(({ num, title, desc }) => (
               <div key={num} className="text-center">
-                <div className="w-14 h-14 bg-brand-600 text-white rounded-2xl flex items-center justify-center mx-auto mb-4 font-mono font-bold text-lg shadow-brand">
+                <div className="w-14 h-14 bg-brand-500 text-white rounded-2xl flex items-center justify-center mx-auto mb-4 font-mono font-semibold text-lg shadow-brand">
                   {num}
                 </div>
-                <h3 className="font-bold text-surface-900 mb-2">{title}</h3>
-                <p className="text-sm text-surface-500 leading-relaxed">
-                  {desc}
-                </p>
+                <h3 className="text-heading mb-2">{title}</h3>
+                <p className="text-regular">{desc}</p>
               </div>
             ))}
           </div>
@@ -275,7 +279,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {testimonials.map(({ name, role, text, stars }) => (
               <div key={name} className="card">
-                <div className="flex gap-0.5 mb-3">
+                <div className="flex gap-1 mb-3">
                   {Array.from({ length: stars }).map((_, i) => (
                     <Star
                       key={i}
@@ -284,9 +288,7 @@ export default function HomePage() {
                     />
                   ))}
                 </div>
-                <p className="text-surface-600 text-sm leading-relaxed mb-4">
-                  "{text}"
-                </p>
+                <p className="text-regular mb-4">{text}</p>
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 bg-brand-100 rounded-full flex items-center justify-center">
                     <span className="text-brand-700 font-bold text-sm">
@@ -294,10 +296,8 @@ export default function HomePage() {
                     </span>
                   </div>
                   <div>
-                    <p className="font-semibold text-surface-900 text-sm">
-                      {name}
-                    </p>
-                    <p className="text-xs text-surface-400">{role}</p>
+                    <p className="text-heading">{name}</p>
+                    <p className="text-xs text-surface-500">{role}</p>
                   </div>
                 </div>
               </div>
@@ -309,7 +309,7 @@ export default function HomePage() {
       <section className="py-10 px-4 bg-surface-50 overflow-hidden">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-10">
-            <span className="inline-block text-xs font-bold tracking-widest text-brand-600 uppercase mb-3">
+            <span className="inline-block text-xs font-medium tracking-widest text-brand-500 uppercase mb-3">
               Meet the Owner
             </span>
             <h2 className="section-title">
@@ -321,7 +321,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 rounded-3xl overflow-hidden shadow-card border border-surface-200 bg-white">
-            <div className="relative bg-gradient-to-br from-brand-600 to-brand-800 flex items-end justify-center min-h-[360px] lg:min-h-0 overflow-hidden">
+            <div className="relative bg-gradient-to-br from-brand-500 to-brand-700 flex items-end justify-center min-h-[360px] lg:min-h-0 overflow-hidden">
               <div className="absolute inset-0 pointer-events-none">
                 <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2" />
                 <div className="absolute bottom-0 left-0 w-48 h-48 bg-black/10 rounded-full translate-y-1/2 -translate-x-1/2" />
@@ -359,19 +359,19 @@ export default function HomePage() {
                   <div className="absolute bottom-3 right-2.5 lg:bottom-5 lg:right-5 w-10 h-10 rounded-full flex items-center justify-center shadow-lg">
                     <BadgeCheck
                       size={40}
-                      className="text-brand-50 fill-brand-600"
+                      className="text-brand-50 fill-brand-500"
                     />
                   </div>
                 </div>
 
                 <div className="mt-6 text-center text-white">
-                  <h3 className="text-2xl font-extrabold font-display">
+                  <h3 className="text-2xl font-bold font-display">
                     Anuj Prasad
                   </h3>
-                  <p className="text-brand-200 text-sm font-medium mt-1">
+                  <p className="text-brand-100 text-sm mt-1">
                     Founder & Owner · Shaurya eServices
                   </p>
-                  <p className="text-brand-200 text-sm font-medium mt-1">
+                  <p className="text-brand-100 text-sm mt-1">
                     10+ years of experience
                   </p>
                 </div>
@@ -379,22 +379,22 @@ export default function HomePage() {
             </div>
 
             <div className="flex flex-col justify-center p-8 lg:p-12">
-              <div className="text-7xl leading-none text-brand-200 font-display font-extrabold mb-2 flip-y select-none">
-                ''
+              <div className="text-7xl leading-none text-brand-200 font-display -mb-5 font-extrabold flip-y select-none">
+                "
               </div>
 
-              <h3 className="text-2xl font-bold font-display text-surface-900 mb-4 -mt-4">
+              <h3 className="text-2xl font-semibold text-brand-500 mb-4 -mt-4">
                 Passionate about helping people access digital services.
               </h3>
 
-              <p className="text-surface-500 leading-relaxed mb-4">
+              <p className="text-regular mb-4">
                 I started Shaurya eServices in 2014 with a simple goal — to give
                 everyone in our community access to fast, affordable, and
                 reliable digital services. Back then, getting a document printed
                 meant standing in long queues with no certainty of quality.
               </p>
 
-              <p className="text-surface-500 leading-relaxed mb-8">
+              <p className="text-regular mb-8">
                 Today, we serve hundreds of customers every week — students,
                 professionals, and businesses — with a full range of services
                 and a seamless online booking system that I built from the
@@ -404,36 +404,29 @@ export default function HomePage() {
 
               <div className="flex items-center justify-between flex-wrap gap-4 pt-6 border-t border-surface-100">
                 <div>
-                  <p className="font-signature font-light text-surface-800 text-xl italic">
+                  <p className="font-signature font-light text-brand-500 text-xl italic">
                     Anuj Prasad
                   </p>
-                  <p className="text-xs text-surface-400 mt-0.5">
+                  <p className="text-xs text-surface-500 mt-0.5">
                     Founder - Shaurya eServices
                   </p>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="pt-8 px-4">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 sm:grid-cols-4 mt-10 gap-8">
             {ownerStats.map(({ icon: Icon, value, label }) => (
               <div
                 key={label}
-                className="flex flex-col items-center text-center p-3 rounded-2xl border border-brand-200"
+                className="flex flex-col items-center text-center p-3 rounded-2xl border border-brand-50"
               >
                 <div className="w-9 h-9 bg-brand-50 rounded-xl flex items-center justify-center mb-2">
-                  <Icon size={16} className="text-brand-600" />
+                  <Icon size={16} className="text-brand-500" />
                 </div>
-                <span className="text-3xl font-bold font-display text-surface-900">
+                <span className="text-lg font-bold font-display text-surface-900">
                   {value}
                 </span>
-                <span className="text-xs text-surface-400 leading-tight mt-0.5">
-                  {label}
-                </span>
+                <span className="text-regular mt-0.5">{label}</span>
               </div>
             ))}
           </div>
@@ -460,9 +453,9 @@ function LatestUpdatesSection() {
   if (!loading && updates.length === 0) return null;
 
   return (
-    <section className="py-20 px-4 bg-surface-50">
+    <section className="py-20 px-4 bg-white">
       <div className="max-w-6xl mx-auto">
-        <div className=" text-center  mb-10">
+        <div className=" text-center mb-10">
           <div>
             <h2 className="section-title">Daily Updates</h2>
             <p className="section-subtitle">

@@ -28,12 +28,12 @@ const CATEGORIES = [
 ];
 
 const CATEGORY_COLORS = {
-  "Govt Forms": "bg-blue-100 text-blue-700 text-center",
-  Jobs: "bg-green-100 text-green-700 text-center",
-  "Admit Cards": "bg-purple-100 text-purple-700 text-center",
-  Results: "bg-amber-100 text-amber-700 text-center",
-  Services: "bg-brand-100 text-brand-700 text-center",
-  "Impt Notice": "bg-red-100 text-red-700 text-center",
+  "Govt Forms": "bg-blue-100 text-blue-600 text-center",
+  Jobs: "bg-green-100 text-green-600 text-center",
+  "Admit Cards": "bg-purple-100 text-purple-600 text-center",
+  Results: "bg-amber-100 text-amber-600 text-center",
+  Services: "bg-brand-100 text-brand-600 text-center",
+  "Impt Notice": "bg-red-100 text-red-600 text-center",
 };
 
 const EMPTY_FORM = {
@@ -165,7 +165,7 @@ export default function AdminUpdates() {
           <h1 className="text-2xl font-bold text-brand-600 font-display">
             Daily Updates
           </h1>
-          <p className="text-surface-500 text-sm mt-0.5">
+          <p className="text-regular mt-0.5">
             Manage notifications, job alerts & announcements
           </p>
         </div>
@@ -184,7 +184,7 @@ export default function AdminUpdates() {
               setCatFilter(cat);
               setPage(1);
             }}
-            className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${
               catFilter === cat
                 ? "bg-brand-600 text-white"
                 : "bg-white border border-surface-200 text-surface-600 hover:border-brand-300"
@@ -240,7 +240,7 @@ export default function AdminUpdates() {
                       <td className="px-4 py-3 max-w-xs">
                         <div className="flex items-start gap-1.5">
                           <div>
-                            <p className="font-semibold text-surface-900 line-clamp-1">
+                            <p className="font-medium text-surface-900 line-clamp-1">
                               {u.title}
                             </p>
                             <p className="text-xs text-surface-400 line-clamp-1 mt-0.5">

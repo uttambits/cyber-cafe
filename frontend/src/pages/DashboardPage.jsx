@@ -17,10 +17,10 @@ export default function DashboardPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-surface-900 font-display">
+          <h1 className="text-2xl font-semibold text-surface-900 font-display">
             Hey, {user?.full_name?.split(' ')[0]} 👋
           </h1>
-          <p className="text-surface-500 text-sm mt-0.5">Manage your requests, bookings, and profile</p>
+          <p className="text-regular mt-0.5">Manage your requests, bookings, and profile</p>
         </div>
 
         <div className="flex flex-col lg:flex-row gap-6">
@@ -35,7 +35,7 @@ export default function DashboardPage() {
                   className={({ isActive }) =>
                     `flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all ${
                       isActive
-                        ? 'bg-brand-50 text-brand-700 font-semibold'
+                        ? 'bg-brand-50 text-brand-600 font-medium'
                         : 'text-surface-600 hover:bg-surface-50 hover:text-surface-900'
                     }`
                   }

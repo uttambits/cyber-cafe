@@ -16,16 +16,15 @@ import {
   X,
   Clock,
   DollarSign,
+  IndianRupee,
   Layers,
   ChevronDown,
   ChevronUp,
   Filter,
-  BanknoteX,
   CircleCheckBig,
   CircleX,
 } from "lucide-react";
 import toast from "react-hot-toast";
-
 
 function BookingSettingsPanel() {
   const [open, setOpen] = useState(false);
@@ -87,31 +86,31 @@ function BookingSettingsPanel() {
     return (
       <div className="flex flex-wrap items-center gap-4 text-sm text-surface-600">
         <span className="flex items-center gap-1.5">
-          <Monitor size={13} className="text-brand-500" />
-          <span className="font-semibold text-surface-800">
+          <Monitor size={16} className="text-brand-500" />
+          <span className="font-semibold text-surface-600">
             {settings.max_computers}
           </span>{" "}
           PCs
         </span>
         <span className="text-surface-300">|</span>
         <span className="flex items-center gap-1.5">
-          <DollarSign size={13} className="text-brand-500" />
-          <span className="font-semibold text-surface-800">
-            {formatCurrency(settings.price_per_hour)}
+          <IndianRupee size={16} className="text-brand-500" />
+          <span className="font-semibold text-surface-600">
+            {settings.price_per_hour}
           </span>
           /hr
         </span>
         <span className="text-surface-300">|</span>
         <span className="flex items-center gap-1.5">
-          <Clock size={13} className="text-brand-500" />
-          <span className="font-semibold text-surface-800">
+          <Clock size={16} className="text-brand-500" />
+          <span className="font-semibold text-surface-600">
             {String(settings.opening_hour).padStart(2, "0")}:00 –{" "}
             {String(settings.closing_hour).padStart(2, "0")}:00
           </span>
         </span>
         <span className="text-surface-300">|</span>
         <span className="flex items-center gap-1.5">
-          <Layers size={13} className="text-brand-500" />
+          <Layers size={16} className="text-brand-500" />
           Max{" "}
           <span className="font-semibold text-surface-800 mx-1">
             {settings.max_hours_per_booking}h
@@ -126,196 +125,187 @@ function BookingSettingsPanel() {
     <div className="card p-0 overflow-hidden">
       <button
         onClick={open ? handleClose : handleOpen}
-        className="w-full flex items-center justify-between px-5 py-4 hover:bg-surface-50 transition-colors animate-fade-in"
+        className="w-full flex items-center justify-between px-5 py-4 hover:bg-surface-50 transition-colors"
       >
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 bg-brand-50 rounded-lg flex items-center justify-center">
             <Settings size={15} className="text-brand-600" />
           </div>
           <div className="text-left">
-            {open && (
-              <div>
-                <p className="text-sm font-bold text-surface-900">
+            {open ? (
+              <div className="animate-fade-in">
+                <p className="text-sm font-semibold text-surface-600">
                   Booking Settings
                 </p>
               </div>
+            ) : (
+              <div className="animate-fade-in">
+                <Summary />
+              </div>
             )}
-            {!open && <Summary />}
           </div>
         </div>
         <div className="text-surface-400 flex-shrink-0 ml-4">
           {open ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
         </div>
       </button>
-
-      {/* Expanded form */}
-      {open && (
-        <div className="border-t border-surface-100 px-5 pb-5 pt-4">
-          {loading || !form ? (
-            <LoadingSpinner size="sm" className="py-6" />
-          ) : (
-            <form onSubmit={handleSave}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-5">
-                {/* Max computers */}
-                <div>
-                  <label className="label flex items-center gap-1.5">
-                    <Monitor size={13} className="text-brand-500" /> Max
-                    Computers
-                  </label>
-                  <input
-                    type="number"
-                    name="max_computers"
-                    min="1"
-                    max="100"
-                    value={form.max_computers}
-                    onChange={handleChange}
-                    className="input"
-                    required
-                  />
-                  <p className="text-xs text-surface-400 mt-1">
-                    Total PCs available for booking
-                  </p>
-                </div>
-
-                <div>
-                  <label className="label flex items-center gap-1.5">
-                    <DollarSign size={13} className="text-brand-500" /> Price
-                    per Hour (₹)
-                  </label>
-                  <input
-                    type="number"
-                    name="price_per_hour"
-                    min="0"
-                    step="0.50"
-                    value={form.price_per_hour}
-                    onChange={handleChange}
-                    className="input"
-                    required
-                  />
-                  <p className="text-xs text-surface-400 mt-1">
-                    Charged to users per hour
-                  </p>
-                </div>
-
-                <div>
-                  <label className="label flex items-center gap-1.5">
-                    <Layers size={13} className="text-brand-500" /> Max Hours /
-                    Booking
-                  </label>
-                  <input
-                    type="number"
-                    name="max_hours_per_booking"
-                    min="1"
-                    max="12"
-                    value={form.max_hours_per_booking}
-                    onChange={handleChange}
-                    className="input"
-                    required
-                  />
-                  <p className="text-xs text-surface-400 mt-1">
-                    Maximum single session length
-                  </p>
-                </div>
-
-                <div>
-                  <label className="label flex items-center gap-1.5">
-                    <Clock size={13} className="text-brand-500" /> Opening Hour
-                  </label>
-                  <select
-                    name="opening_hour"
-                    value={form.opening_hour}
-                    onChange={handleChange}
-                    className="input"
-                  >
-                    {Array.from({ length: 24 }, (_, i) => (
-                      <option key={i} value={i}>
-                        {String(i).padStart(2, "0")}:00 {i < 12 ? "AM" : "PM"}
-                      </option>
-                    ))}
-                  </select>
-                  <p className="text-xs text-surface-400 mt-1">
-                    Café opens for bookings at
-                  </p>
-                </div>
-
-                <div>
-                  <label className="label flex items-center gap-1.5">
-                    <Clock size={13} className="text-brand-500" /> Closing Hour
-                  </label>
-                  <select
-                    name="closing_hour"
-                    value={form.closing_hour}
-                    onChange={handleChange}
-                    className="input"
-                  >
-                    {Array.from({ length: 24 }, (_, i) => (
-                      <option key={i} value={i}>
-                        {String(i).padStart(2, "0")}:00 {i < 12 ? "AM" : "PM"}
-                      </option>
-                    ))}
-                  </select>
-                  <p className="text-xs text-surface-400 mt-1">
-                    Café closes for bookings at
-                  </p>
-                </div>
-
-                {/* Live preview */}
-                <div className="sm:col-span-2 lg:col-span-1 flex items-end">
-                  <div className="w-full bg-brand-50 rounded-xl px-4 py-3 text-sm">
-                    <p className="font-semibold text-brand-800 mb-2">
-                      Live Preview
+      {/* Smooth Accordion Expand + Collapse Wrapper */}
+      <div
+        className={`grid transition-all duration-300 ease-in-out ${
+          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div className="border-t border-surface-100 px-5 pb-5 pt-4">
+            {loading || !form ? (
+              <LoadingSpinner size="sm" className="py-6" />
+            ) : (
+              <form onSubmit={handleSave}>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-5">
+                  {/* Max computers */}
+                  <div>
+                    <label className="label flex items-center gap-1.5">
+                      <Monitor size={13} className="text-brand-500" /> Max
+                      Computers
+                    </label>
+                    <input
+                      type="number"
+                      name="max_computers"
+                      min="1"
+                      max="100"
+                      value={form.max_computers}
+                      onChange={handleChange}
+                      className="input"
+                      required
+                    />
+                    <p className="text-small--light mt-1">
+                      Total PCs available for booking
                     </p>
-                    <div className="space-y-1 text-brand-700">
-                      <p>🖥️ {form.max_computers} computers</p>
-                      <p>
-                        💰 ₹{parseFloat(form.price_per_hour || 0).toFixed(2)} /
-                        hour
-                      </p>
-                      <p>
-                        🕐 {String(form.opening_hour).padStart(2, "0")}:00 –{" "}
-                        {String(form.closing_hour).padStart(2, "0")}:00
-                      </p>
-                      <p>⏱ Max {form.max_hours_per_booking}h per booking</p>
-                    </div>
+                  </div>
+
+                  <div>
+                    <label className="label flex items-center gap-1.5">
+                      <DollarSign size={13} className="text-brand-500" /> Price
+                      per Hour (₹)
+                    </label>
+                    <input
+                      type="number"
+                      name="price_per_hour"
+                      min="0"
+                      step="0.50"
+                      value={form.price_per_hour}
+                      onChange={handleChange}
+                      className="input"
+                      required
+                    />
+                    <p className="text-small--light mt-1">
+                      Charged to users per hour
+                    </p>
+                  </div>
+
+                  <div>
+                    <label className="label flex items-center gap-1.5">
+                      <Layers size={13} className="text-brand-500" /> Max Hours
+                      / Booking
+                    </label>
+                    <input
+                      type="number"
+                      name="max_hours_per_booking"
+                      min="1"
+                      max="12"
+                      value={form.max_hours_per_booking}
+                      onChange={handleChange}
+                      className="input"
+                      required
+                    />
+                    <p className="text-small--light mt-1">
+                      Maximum single session length
+                    </p>
+                  </div>
+
+                  <div>
+                    <label className="label flex items-center gap-1.5">
+                      <Clock size={13} className="text-brand-500" /> Opening
+                      Hour
+                    </label>
+                    <select
+                      name="opening_hour"
+                      value={form.opening_hour}
+                      onChange={handleChange}
+                      className="input"
+                    >
+                      {Array.from({ length: 24 }, (_, i) => (
+                        <option key={i} value={i}>
+                          {String(i).padStart(2, "0")}:00
+                          {/* {String(i).padStart(2, "0")}:00 {i < 12 ? "AM" : "PM"} */}
+                        </option>
+                      ))}
+                    </select>
+                    <p className="text-small--light mt-1">
+                      Café opens for bookings at
+                    </p>
+                  </div>
+
+                  <div>
+                    <label className="label flex items-center gap-1.5">
+                      <Clock size={13} className="text-brand-500" /> Closing
+                      Hour
+                    </label>
+                    <select
+                      name="closing_hour"
+                      value={form.closing_hour}
+                      onChange={handleChange}
+                      className="input"
+                    >
+                      {Array.from({ length: 24 }, (_, i) => (
+                        <option key={i} value={i}>
+                          {String(i).padStart(2, "0")}:00
+                        </option>
+                      ))}
+                    </select>
+                    <p className="text-small--light mt-1">
+                      Café closes for bookings at
+                    </p>
+                  </div>
+
+                  <div className="flex items-center justify-center gap-3">
+                    <button
+                      type="submit"
+                      disabled={
+                        saving ||
+                        parseInt(form.opening_hour) >=
+                          parseInt(form.closing_hour)
+                      }
+                      className="btn-primary w-full text-sm py-2 px-4"
+                    >
+                      <Save size={14} />
+                      {saving ? "Saving…" : "Save"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleClose}
+                      className="btn-secondary w-full text-sm py-2 px-4"
+                    >
+                      <X size={14} />
+                      Cancel
+                    </button>
                   </div>
                 </div>
-              </div>
 
-              {parseInt(form.opening_hour) >= parseInt(form.closing_hour) && (
-                <p className="text-sm text-red-600 bg-red-50 rounded-lg px-3 py-2 mb-4">
-                  ⚠️ Closing hour must be after opening hour
-                </p>
-              )}
-
-              <div className="flex items-center gap-3">
-                <button
-                  type="submit"
-                  disabled={
-                    saving ||
-                    parseInt(form.opening_hour) >= parseInt(form.closing_hour)
-                  }
-                  className="btn-primary text-sm py-2 px-4"
-                >
-                  <Save size={14} />
-                  {saving ? "Saving…" : "Save Settings"}
-                </button>
-                <button
-                  type="button"
-                  onClick={handleClose}
-                  className="btn-secondary text-sm py-2 px-4"
-                >
-                  <X size={14} /> Cancel
-                </button>
-              </div>
-            </form>
-          )}
+                {parseInt(form.opening_hour) >= parseInt(form.closing_hour) && (
+                  <p className="text-sm text-red-500 bg-red-50 rounded-xl text-center px-3 py-2 mb-4">
+                    ⚠️ Closing hour must be after opening hour
+                  </p>
+                )}
+              </form>
+            )}
+          </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }
 
-import { BanknoteArrowDown } from "lucide-react";
 export default function AdminBookings() {
   const [page, setPage] = useState(1);
   const [dateFilter, setDateFilter] = useState("");
@@ -351,12 +341,10 @@ export default function AdminBookings() {
     <div className="space-y-5 animate-fade-in">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-surface-900 font-display">
+          <h1 className="text-2xl font-bold text-brand-600 font-display">
             Bookings
           </h1>
-          <p className="text-surface-500 text-sm mt-0.5">
-            All PC slot bookings
-          </p>
+          <p className="text-regular mt-0.5">All PC slot bookings</p>
         </div>
         <button onClick={refetch} className="btn-secondary text-sm py-2 px-3">
           <RefreshCw size={14} /> Refresh
@@ -379,7 +367,7 @@ export default function AdminBookings() {
           {dateFilter && (
             <button
               onClick={() => setDateFilter("")}
-              className="text-xs text-surface-400 hover:text-red-500"
+              className="text-xs font-semibold text-surface-400 hover:text-red-500"
             >
               ✕
             </button>
@@ -394,7 +382,7 @@ export default function AdminBookings() {
                 setStatusFilter(s);
                 setPage(1);
               }}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${
                 statusFilter === s
                   ? "bg-brand-600 text-white"
                   : "bg-white border border-surface-200 text-surface-600 hover:border-brand-300"
@@ -422,7 +410,7 @@ export default function AdminBookings() {
                 <thead>
                   <tr className="border-b border-surface-100 bg-surface-50">
                     {[
-                      "Booking #",
+                      "Booking",
                       "User",
                       "Date",
                       "Time",
@@ -448,7 +436,7 @@ export default function AdminBookings() {
                       key={b.id}
                       className="hover:bg-surface-50 transition-colors"
                     >
-                      <td className="px-4 py-3 font-mono text-xs text-surface-500">
+                      <td className="px-4 py-3 font-mono text-xs text-surface-500 truncate">
                         {b.booking_number}
                       </td>
                       <td className="px-4 py-3">
@@ -459,18 +447,18 @@ export default function AdminBookings() {
                           {b.user?.phone}
                         </p>
                       </td>
-                      <td className="px-4 py-3 whitespace-nowrap font-medium text-surface-800">
+                      <td className="px-4 py-3 whitespace-nowrap font-medium text-surface-500">
                         {b.booking_date}
                       </td>
-                      <td className="px-4 py-3 whitespace-nowrap text-surface-600">
+                      <td className="px-4 py-3 whitespace-nowrap text-surface-500">
                         {b.start_time} – {b.end_time}
                       </td>
                       <td className="px-4 py-3">
-                        <span className="badge bg-brand-50 text-brand-700">
+                        <span className="badge bg-brand-50 text-brand-600">
                           PC{b.computer_number}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-surface-600">
+                      <td className="px-4 py-3 text-surface-500">
                         {b.duration_hours}h
                       </td>
                       <td className="px-4 py-3 font-semibold text-brand-600">

@@ -32,8 +32,8 @@ export default function Navbar() {
     { to: "/contact", label: "Contact" },
   ];
 
-  const activeCls = "text-brand-600 font-semibold";
-  const inactiveCls = "text-surface-800 hover:text-brand-600";
+  const activeCls = "text-brand-500 font-medium";
+  const inactiveCls = "text-surface-800 hover:text-brand-500";
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-surface-100 shadow-sm">
@@ -41,14 +41,14 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 bg-brand-600 rounded-lg flex items-center justify-center shadow-brand group-hover:bg-brand-700 transition-colors">
+            <div className="w-8 h-8 bg-brand-500 rounded-lg flex items-center justify-center shadow-brand group-hover:bg-brand-700 transition-colors">
               <Wifi size={18} className="text-white" />
             </div>
             <div className="flex flex-col gap-0.5">
               <span className="font-bold text-lg leading-4 text-surface-900 font-display">
                 Shaurya
               </span>
-              <span className="text-xs leading-none text-brand-600 text-start">
+              <span className="text-xs leading-none text-brand-500 text-start">
                 eServices
               </span>
             </div>
@@ -82,11 +82,11 @@ export default function Navbar() {
                   className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-surface-100 transition-colors"
                 >
                   <div className="w-8 h-8 bg-brand-100 rounded-full flex items-center justify-center">
-                    <span className="text-brand-700 font-bold text-sm">
+                    <span className="text-brand-700 font-semibold text-sm">
                       {user?.full_name?.[0]?.toUpperCase()}
                     </span>
                   </div>
-                  <span className="text-sm font-semibold text-surface-800 max-w-[120px] truncate">
+                  <span className="text-sm font-medium text-surface-900 max-w-[120px] truncate">
                     {user?.full_name}
                   </span>
                   <ChevronDown
@@ -117,7 +117,7 @@ export default function Navbar() {
                       <Link
                         to="/admin"
                         onClick={() => setDropdownOpen(false)}
-                        className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-brand-600 hover:bg-brand-50 transition-colors font-semibold"
+                        className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-brand-500 hover:bg-brand-50 transition-colors"
                       >
                         <Shield size={15} />
                         Admin Panel
@@ -126,7 +126,7 @@ export default function Navbar() {
                     <hr className="my-1 border-surface-100" />
                     <button
                       onClick={handleLogout}
-                      className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors w-full text-left"
+                      className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-red-500 hover:bg-red-50 transition-colors w-full text-left"
                     >
                       <LogOut size={15} />
                       Logout
@@ -169,7 +169,7 @@ export default function Navbar() {
                   className={({ isActive }) =>
                     `px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                       isActive
-                        ? "bg-brand-50 text-brand-600"
+                        ? "bg-brand-50 text-brand-500"
                         : "text-surface-700 hover:bg-surface-50"
                     }`
                   }
@@ -191,7 +191,7 @@ export default function Navbar() {
                     <Link
                       to="/admin"
                       onClick={() => setMobileOpen(false)}
-                      className="px-4 py-2.5 rounded-xl text-sm font-semibold text-brand-600 hover:bg-brand-50 flex items-center gap-2"
+                      className="px-4 py-2.5 rounded-xl text-sm font-medium text-brand-500 hover:bg-brand-50 flex items-center gap-2"
                     >
                       <Shield size={15} /> Admin Panel
                     </Link>
@@ -201,7 +201,7 @@ export default function Navbar() {
                       handleLogout();
                       setMobileOpen(false);
                     }}
-                    className="px-4 py-2.5 rounded-xl text-sm font-medium text-red-600 hover:bg-red-50 flex items-center gap-2"
+                    className="px-4 py-2.5 rounded-xl text-sm font-medium text-red-500 hover:bg-red-50 flex items-center gap-2"
                   >
                     <LogOut size={15} /> Logout
                   </button>

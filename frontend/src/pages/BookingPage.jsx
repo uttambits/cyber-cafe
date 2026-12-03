@@ -154,15 +154,13 @@ export default function BookingPage() {
   return (
     <div className="min-h-screen bg-surface-50 animate-fade-in">
       {/* Header */}
-      <div className="bg-gradient-to-r from-surface-900 to-brand-900 text-white py-14 px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-extrabold font-display mb-2">
-            Book a PC
-          </h1>
-          <p className="text-surface-300">
-            Reserve your computer slot in advance — ₹30/hour
-          </p>
-        </div>
+      <div className="max-w-4xl mx-auto text-center py-4 px-4 mt-8">
+        <h1 className="text-3xl md:text-4xl font-bold text-brand-500 font-display mb-3">
+          Book a PC
+        </h1>
+        <p className="section-subtitle">
+          Reserve your computer slot in advance
+        </p>
       </div>
 
       <div className="max-w-3xl mx-auto px-4 py-10">

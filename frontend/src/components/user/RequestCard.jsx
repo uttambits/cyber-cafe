@@ -65,7 +65,6 @@ export default function RequestCard({ request, onCancel, onRefresh }) {
     }
   };
 
-
   return (
     <div className="card hover:shadow-md transition-shadow">
       {/* Header */}
@@ -104,27 +103,38 @@ export default function RequestCard({ request, onCancel, onRefresh }) {
       {/* User notes */}
       {request.notes && (
         <p className="text-xs text-surface-500 bg-surface-50 rounded-lg p-2.5 mb-3 line-clamp-2">
-          {request.notes}
+          <span className="font-semibold">User notes:</span> {request.notes}
         </p>
       )}
 
-      {/* Admin note */}
-      {request.admin_notes && (
-        <p className="text-xs text-brand-700 bg-brand-50 rounded-lg p-2.5 mb-3">
-          <span className="font-semibold">Admin note:</span>{" "}
-          {request.admin_notes}
-        </p>
-      )}
-
-      {/* ── File section ── */}
-      <div className="space-y-2 mb-3">
-        {/* User uploaded a file — show name + optional replace button */}
-        {!hasUserFile ? (
-          <>
+      {/* User uploaded a file — show name + optional replace button */}
+      {!hasUserFile ? (
+        <>
+          {canReplaceUpload && (
+            <label className="cursor-pointer flex-shrink-0">
+              <span className="text-xs px-2 text-brand-600 hover:text-brand-700 font-semibold whitespace-nowrap transition-colors">
+                {uploadingNew ? "Uploading…" : "+ Add file"}
+              </span>
+              <input
+                type="file"
+                className="hidden"
+                accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
+                onChange={handleReplaceFile}
+                disabled={uploadingNew}
+              />
+            </label>
+          )}
+        </>
+      ) : (
+        <div className="flex items-center justify-between gap-2 bg-surface-50 rounded-lg px-3 py-2 mb-3">
+          <p className="text-xs font-medium text-surface-500 flex items-center gap-1.5 truncate">
+            <span className="truncate">{request.file_name}</span>
+          </p>
+          <div className="flex gap-2">
             {canReplaceUpload && (
               <label className="cursor-pointer flex-shrink-0">
-                <span className="text-xs px-2 text-brand-600 hover:text-brand-700 font-semibold whitespace-nowrap transition-colors">
-                  {uploadingNew ? "Uploading…" : "+ Add file"}
+                <span className="text-xs text-brand-600 hover:text-brand-700 font-medium whitespace-nowrap transition-colors">
+                  {uploadingNew ? "Uploading…" : "Replace"}
                 </span>
                 <input
                   type="file"
@@ -135,48 +145,36 @@ export default function RequestCard({ request, onCancel, onRefresh }) {
                 />
               </label>
             )}
-          </>
-        ) : (
-          <div className="flex items-center justify-between gap-2 bg-surface-50 rounded-lg px-3 py-2">
-            <p className="text-xs text-surface-500 flex items-center gap-1.5 truncate">
-              <Upload size={12} className="flex-shrink-0 text-surface-500" />
-              <span className="truncate">{request.file_name}</span>
-            </p>
-            <div className="flex gap-2">
-              {canReplaceUpload && (
-                <label className="cursor-pointer flex-shrink-0">
-                  <span className="text-xs text-brand-600 hover:text-brand-700 font-semibold whitespace-nowrap transition-colors">
-                    {uploadingNew ? "Uploading…" : "Replace"}
-                  </span>
-                  <input
-                    type="file"
-                    className="hidden"
-                    accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
-                    onChange={handleReplaceFile}
-                    disabled={uploadingNew}
-                  />
-                </label>
-              )}
-              <button
-                onClick={handleDownloadFile}
-                className="flex items-center border border-surface-300 gap-1.5 hover:bg-surface-100 text-surface-400 text-xs font-semibold p-1 rounded-md transition-all disabled:opacity-60 flex-shrink-0"
-              >
-                <Download size={14} />
-              </button>
-            </div>
+            <button
+              onClick={handleDownloadFile}
+              className="flex items-center border border-surface-300 gap-1.5 hover:bg-surface-100 text-surface-400 text-xs font-semibold p-1 rounded-md transition-all disabled:opacity-60 flex-shrink-0"
+            >
+              <Download size={14} />
+            </button>
           </div>
+        </div>
+      )}
+
+      {/* ── File section ── */}
+      <div className="space-y-2 mb-3">
+        {/* Admin note */}
+        {request.admin_notes && (
+          <p className="text-xs text-brand-600 bg-brand-50 rounded-lg p-2.5">
+            <span className="font-semibold">Admin notes:</span>{" "}
+            {request.admin_notes}
+          </p>
         )}
 
         {/* Admin has uploaded the result — show prominent download button */}
         {hasAdminFile && (
-          <div className="bg-brand-50 border border-brand-200 rounded-xl p-3">
-            <p className="text-xs text-brand-700 text-center font-semibold mb-2 gap-1.5">
+          <div>
+            {/* <p className="text-xs text-brand-700 text-center font-semibold mb-2 gap-1.5">
               Your processed file is ready!
-            </p>
+            </p> */}
             <button
               onClick={handleDownloadFile}
               disabled={downloading}
-              className="w-full flex items-center truncate justify-center gap-2 bg-brand-600 hover:bg-brand-700 active:scale-95 text-white text-xs font-semibold px-4 py-2 rounded-lg transition-all disabled:opacity-60"
+              className="w-full flex items-center truncate justify-center gap-2 bg-green-100 border border-white hover:border-green-300 active:scale-95 text-green-500 text-xs font-semibold px-4 py-2 rounded-lg transition-all disabled:opacity-60"
             >
               <Download size={14} />
               {downloading
@@ -188,8 +186,8 @@ export default function RequestCard({ request, onCancel, onRefresh }) {
 
         {/* Request is completed but no file from admin (e.g. offline service) */}
         {request.status === "completed" && !hasAdminFile && (
-          <p className="text-xs text-brand-600 bg-brand-50 border border-brand-200 rounded-xl p-3 italic">
-            Completed — collect your documents at the counter.
+          <p className="text-xs font-medium text-green-500 bg-green-50 rounded-lg p-3">
+            <span className="font-semibold">Completed — </span>Collect your documents at the counter.
           </p>
         )}
       </div>

@@ -34,12 +34,11 @@ def calc_trend(this_period, last_period):
 def get_dashboard():
     """Admin: Get dashboard analytics and summary stats."""
     today = date.today()
-    print(today)
     week_ago       = today - timedelta(days=7)
 
-    this_month_start = today - timedelta(days=30)
-    last_month_start = today - timedelta(days=60)
-    last_month_end   = today - timedelta(days=30) 
+    this_month_start = today.replace(day=1)
+    last_month_end = this_month_start - timedelta(days=1)
+    last_month_start = last_month_end.replace(day=1)
 
     total_users    = User.query.filter_by(role='user').count()
     new_users_week = User.query.filter(

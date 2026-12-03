@@ -3,12 +3,7 @@ import { updatesAPI } from "../api";
 import { getErrorMessage } from "../utils/helpers";
 import LoadingSpinner from "../components/common/LoadingSpinner";
 import UpdateCard from "../components/user/UpdateCard";
-import {
-  Search,
-  Filter,
-  AlertTriangle,
-  Bell,
-} from "lucide-react";
+import { Search, Filter, AlertTriangle, Bell } from "lucide-react";
 
 const CATEGORIES = [
   "All",
@@ -19,7 +14,6 @@ const CATEGORIES = [
   "Services",
   "Impt Notice",
 ];
-
 
 export default function UpdatesPage() {
   const [updates, setUpdates] = useState([]);
@@ -71,21 +65,19 @@ export default function UpdatesPage() {
 
   return (
     <div className="min-h-screen bg-surface-50 animate-fade-in">
-      <div className="bg-gradient-to-r from-surface-900 to-brand-900 text-white py-14 px-4">
-        <div className="max-w-5xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-extrabold font-display mb-2">
-            Daily Updates
-          </h1>
-          <p className="text-surface-300 text-lg">
-            Latest notifications, job alerts, results & announcements
-          </p>
-        </div>
+      <div className="max-w-4xl mx-auto text-center py-4 px-4 mt-8">
+        <h1 className="text-3xl md:text-4xl font-bold text-brand-500 font-display mb-3">
+          Daily Updates
+        </h1>
+        <p className="section-subtitle">
+          Latest notifications, job alerts, results & announcements
+        </p>
       </div>
 
       {importantOnes.length > 0 && (
         <div className=" max-w-6xl mx-auto mt-8 ">
-          <div className="flex items-center gap-3 bg-brand-700 text-white py-2 px-4 mx-4 overflow-hidden rounded-full">
-            <span className="flex-shrink-0 flex items-center gap-1.5 font-bold text-sm text-white px-2.5 py-1 rounded-full">
+          <div className="flex items-center gap-3 bg-brand-400 text-white py-2 px-4 mx-4 overflow-hidden rounded-xl">
+            <span className="flex-shrink-0 flex items-center gap-1.5 font-medium text-sm text-white px-2.5 py-1">
               <AlertTriangle size={12} /> IMPORTANT
             </span>
             <div className="overflow-hidden flex-1">
@@ -104,45 +96,45 @@ export default function UpdatesPage() {
         </div>
       )}
 
-      <div className="max-w-6xl mx-auto px-4 py-8">
-        <div className="flex flex-col sm:flex-row gap-3 mb-6">
+      <div className="max-w-6xl mx-auto px-4 py-10">
+        <div className="flex flex-col lg:flex-row gap-3 mb-6">
           <div className="relative flex-1">
             <Search
-              size={15}
+              size={16}
               className="absolute left-3.5 top-1/2 -translate-y-1/2 text-surface-400"
             />
             <input
               type="text"
-              placeholder="Search updates…"
+              placeholder="Search updates..."
               value={search}
               onChange={(e) => handleSearch(e.target.value)}
               className="input pl-10"
             />
           </div>
-        </div>
 
-        <div className="flex gap-2 flex-wrap mb-6">
-          <Filter
-            size={14}
-            className="text-surface-400 self-center flex-shrink-0"
-          />
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => handleCategoryChange(cat)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
-                category === cat
-                  ? "bg-brand-600 text-white shadow-brand"
-                  : "bg-white border border-surface-200 text-surface-600 hover:border-brand-300"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+          <div className="flex items-center gap-2 overflow-x-auto">
+            <Filter
+              size={16}
+              className="text-surface-500 self-center flex-shrink-0"
+            />
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => handleCategoryChange(cat)}
+                className={`px-3.5 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all ${
+                  category === cat
+                    ? "bg-brand-500 text-white shadow-brand"
+                    : "bg-white border border-surface-200 text-surface-500 hover:border-brand-300"
+                }`}
+              >
+                {cat.charAt(0).toUpperCase() + cat.slice(1)}
+              </button>
+            ))}
+          </div>
         </div>
 
         {error && (
-          <div className="card border border-red-200 bg-red-50 text-red-700 text-sm py-4 text-center mb-6">
+          <div className="card border border-red-300 bg-red-50 text-red-500 text-sm py-4 text-center mt-14 mb-6">
             {error}
           </div>
         )}
@@ -161,7 +153,7 @@ export default function UpdatesPage() {
               </div>
             ) : (
               <>
-                <p className="text-xs text-surface-400 mb-4">
+                <p className="text-light mb-4">
                   {pagination?.total ?? updates.length} update
                   {pagination?.total !== 1 ? "s" : ""} found
                 </p>

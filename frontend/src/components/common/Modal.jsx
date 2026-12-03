@@ -23,8 +23,8 @@ export default function Modal({ isOpen, onClose, title, children, size = 'md' })
       onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
     >
       <div className={`bg-white rounded-2xl shadow-2xl w-full ${sizes[size]} animate-slide-up max-h-[90vh] flex flex-col`}>
-        <div className="flex items-center justify-between px-8 py-8 border-b border-surface-100">
-          <h2 className="font-bold text-lg text-brand-600 font-display">{title}</h2>
+        <div className="flex items-center justify-between px-8 pt-8 pb-6 border-b border-surface-200">
+          <h2 className="font-semibold text-lg text-brand-600 font-display">{title}</h2>
           <button
             onClick={onClose}
             className="p-1.5 rounded-lg hover:bg-surface-100 transition-colors text-surface-500"
@@ -32,7 +32,7 @@ export default function Modal({ isOpen, onClose, title, children, size = 'md' })
             <X size={18} />
           </button>
         </div>
-        <div className="overflow-y-auto flex-1 px-8 pt-0 pb-8">{children}</div>
+        <div className="overflow-y-auto flex-1 p-8">{children}</div>
       </div>
     </div>
   )

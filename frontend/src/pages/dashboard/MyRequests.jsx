@@ -56,10 +56,10 @@ export default function MyRequests() {
   return (
     <div className="animate-fade-in space-y-5">
       <div className="flex items-center justify-between">
-        <h2 className="font-bold text-surface-900 text-xl font-display">
+        <h2 className="font-semibold text-surface-600 text-xl font-display">
           My Requests
         </h2>
-        <Link to="/services" className="btn-primary text-sm py-2 px-4">
+        <Link to="/services" className="btn-primary text-sm">
           <Plus size={14} /> New Request
         </Link>
       </div>
@@ -72,7 +72,7 @@ export default function MyRequests() {
               setStatus(s);
               setPage(1);
             }}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-all ${
               status === s
                 ? "bg-brand-600 text-white"
                 : "bg-white border border-surface-200 text-surface-600 hover:border-brand-300"

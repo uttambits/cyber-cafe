@@ -27,25 +27,25 @@ export default function DashboardOverview() {
       label: "Total Requests",
       value: total?.total ?? 0,
       icon: FileText,
-      color: "bg-blue-50 text-blue-600",
+      color: "bg-blue-50 text-blue-500",
     },
     {
       label: "Pending",
       value: total?.pending_total ?? 0,
       icon: Clock,
-      color: "bg-amber-50 text-amber-600",
+      color: "bg-amber-50 text-amber-500",
     },
     {
       label: "Processing",
       value: total?.processing_total ?? 0,
       icon: Clock,
-      color: "bg-purple-50 text-purple-600",
+      color: "bg-purple-50 text-purple-500",
     },
     {
       label: "Completed",
       value: total?.completed_total ?? 0,
       icon: CheckCircle,
-      color: "bg-green-50 text-green-600",
+      color: "bg-green-50 text-green-500",
     },
   ];
 
@@ -59,29 +59,29 @@ export default function DashboardOverview() {
             >
               <Icon size={16} />
             </div>
-            <p className="text-2xl font-bold text-surface-900 font-display">
+            <p className="text-xl font-semibold text-surface-900 font-display">
               {value}
             </p>
-            <p className="text-xs text-surface-500 mt-0.5">{label}</p>
+            <p className="text-small mt-0.5">{label}</p>
           </div>
         ))}
       </div>
 
       <div className="card">
-        <h2 className="font-bold text-surface-900 mb-4">Quick Actions</h2>
+        <h2 className="font-semibold text-surface-900 mb-4">Quick Actions</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <Link
             to="/services"
             className="flex items-center gap-3 p-4 border border-surface-200 rounded-xl hover:border-brand-300 hover:bg-brand-50/50 transition-all group"
           >
             <div className="w-9 h-9 bg-brand-50 rounded-xl flex items-center justify-center group-hover:bg-brand-100 transition-colors">
-              <Plus size={16} className="text-brand-600" />
+              <Plus size={16} className="text-brand-500" />
             </div>
             <div>
-              <p className="font-semibold text-surface-900 text-sm">
+              <p className="font-semibold text-surface-600 text-sm">
                 New Service Request
               </p>
-              <p className="text-xs text-surface-400">
+              <p className="text-small--light">
                 Print, scan, form filling…
               </p>
             </div>
@@ -95,10 +95,10 @@ export default function DashboardOverview() {
             className="flex items-center gap-3 p-4 border border-surface-200 rounded-xl hover:border-brand-300 hover:bg-brand-50/50 transition-all group"
           >
             <div className="w-9 h-9 bg-brand-50 rounded-xl flex items-center justify-center group-hover:bg-brand-100 transition-colors">
-              <CalendarDays size={16} className="text-brand-600" />
+              <CalendarDays size={16} className="text-brand-500" />
             </div>
             <div>
-              <p className="font-semibold text-surface-900 text-sm">
+              <p className="font-semibold text-surface-600 text-sm">
                 Book a Computer
               </p>
               <p className="text-xs text-surface-400">Reserve a PC slot</p>
@@ -113,7 +113,7 @@ export default function DashboardOverview() {
 
       <div className="card">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="font-bold text-surface-900">Recent Requests</h2>
+          <h2 className="font-semibold text-surface-900">Recent Requests</h2>
           <Link
             to="/dashboard/requests"
             className="text-xs text-brand-600 font-semibold hover:underline"
@@ -163,7 +163,7 @@ export default function DashboardOverview() {
 
       <div className="card">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="font-bold text-surface-900">Recent Bookings</h2>
+          <h2 className="font-semibold text-surface-900">Recent Bookings</h2>
           <Link
             to="/dashboard/bookings"
             className="text-xs text-brand-600 font-semibold hover:underline"

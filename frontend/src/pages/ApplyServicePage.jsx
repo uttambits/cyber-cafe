@@ -148,18 +148,18 @@ export default function ApplyServicePage() {
               <FileText size={22} className="text-brand-600" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-surface-900 font-display">
+              <h1 className="text-xl font-semibold text-surface-600 font-display">
                 {service.name}
               </h1>
-              <p className="text-surface-500 text-sm mt-0.5">
+              <p className="text-regular mt-0.5">
                 {service.description}
               </p>
               <div className="flex gap-3 mt-2 text-sm">
-                <span className="text-brand-600 font-semibold">
+                <span className="text-brand-600 font-medium">
                   {formatCurrency(service.price)} / {service.price_unit}
                 </span>
                 {service.turnaround_time && (
-                  <span className="text-surface-500">
+                  <span className="text-regular">
                     ⏱ {service.turnaround_time}
                   </span>
                 )}
@@ -169,7 +169,7 @@ export default function ApplyServicePage() {
         </div>
 
         <form onSubmit={handleSubmit} className="card space-y-5">
-          <h2 className="font-bold text-surface-900 text-lg font-display">
+          <h2 className="font-semibold text-surface-600 text-lg font-display">
             Request Details
           </h2>
 
@@ -214,7 +214,7 @@ export default function ApplyServicePage() {
                 <span className="text-red-500 ml-1">*</span>
               )}
             </label>
-            <p className="text-xs text-accent-130 mb-3">
+            <p className="text-small--light mb-3">
               All required documents must be wrapped in a single file.
             </p>
             {!file ? (
@@ -280,14 +280,14 @@ export default function ApplyServicePage() {
 
           <div className="bg-surface-50 rounded-xl p-4 border border-surface-100">
             <div className="flex justify-between text-sm">
-              <span className="text-surface-500">
+              <span className="text-regular">
                 {service.price_unit} × {quantity}
               </span>
-              <span className="font-bold text-surface-900">
+              <span className="font-semibold text-surface-900">
                 {formatCurrency(totalPrice)}
               </span>
             </div>
-            <p className="text-xs text-surface-500 mt-1">
+            <p className="text-small--light mt-1">
               Final price may vary. Pay at counter when you collect.
             </p>
           </div>
@@ -295,7 +295,7 @@ export default function ApplyServicePage() {
           <button
             type="submit"
             disabled={submitting || uploading}
-            className="btn-primary w-full justify-center py-3 text-base"
+            className="btn-primary w-full justify-center text-base"
           >
             {submitting ? (
               <>

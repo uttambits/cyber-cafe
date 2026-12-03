@@ -124,7 +124,7 @@ export default function AdminServices() {
           <h1 className="text-2xl font-bold text-brand-600 font-display">
             Services
           </h1>
-          <p className="text-surface-500 text-sm mt-0.5">
+          <p className="text-regular mt-0.5">
             Add, edit and manage café services
           </p>
         </div>
@@ -174,10 +174,10 @@ export default function AdminServices() {
                     className="hover:bg-surface-50 transition-colors"
                   >
                     <td className="px-4 py-3">
-                      <p className="font-semibold text-surface-900">
+                      <p className="font-medium text-surface-900">
                         {svc.name}
                       </p>
-                      <p className="text-xs text-surface-400 mt-0.5 truncate max-w-xs">
+                      <p className="text-small--light mt-0.5 truncate max-w-xs">
                         {svc.description}
                       </p>
                     </td>
@@ -186,22 +186,22 @@ export default function AdminServices() {
                         {svc.category}
                       </span>
                     </td>
-                    <td className="px-4 py-3 font-semibold text-brand-600 whitespace-nowrap">
+                    <td className="px-4 py-3 font-medium text-brand-600 whitespace-nowrap">
                       {formatCurrency(svc.price)}{" "}
-                      <span className="text-surface-400 font-normal text-xs">
+                      <span className="text-small--light">
                         / {svc.price_unit?.replace("per ", "")}
                       </span>
                     </td>
                     <td className="px-4 py-3">
                       <span
-                        className={`badge ${svc.requires_upload ? "bg-orange-100 text-orange-700" : "bg-surface-100 text-surface-500"}`}
+                        className={`badge ${svc.requires_upload ? "bg-orange-100 text-orange-600" : "bg-surface-100 text-surface-500"}`}
                       >
                         {svc.requires_upload ? "Yes" : "No"}
                       </span>
                     </td>
                     <td className="px-4 py-3">
                       <span
-                        className={`badge ${svc.is_active ? "bg-green-100 text-green-700" : "bg-red-100 text-red-600"}`}
+                        className={`badge ${svc.is_active ? "bg-green-100 text-green-600" : "bg-red-100 text-red-600"}`}
                       >
                         {svc.is_active ? "Active" : "Inactive"}
                       </span>

@@ -176,7 +176,7 @@ export default function AdminRequests() {
           <h1 className="text-2xl font-bold text-brand-600 font-display">
             Requests
           </h1>
-          <p className="text-surface-500 text-sm mt-0.5">
+          <p className="text-regular mt-0.5">
             Manage and update service requests
           </p>
         </div>
@@ -200,7 +200,7 @@ export default function AdminRequests() {
           {dateFilter && (
             <button
               onClick={() => setDateFilter("")}
-              className="text-xs text-surface-400 hover:text-red-500"
+              className="text-xs font-semibold text-surface-400 hover:text-red-500"
             >
               ✕
             </button>
@@ -215,7 +215,7 @@ export default function AdminRequests() {
                 setStatusFilter(s);
                 setPage(1);
               }}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
+              className={`px-3 py-2 rounded-xl text-xs font-medium transition-all ${
                 statusFilter === s
                   ? "bg-brand-600 text-white"
                   : "bg-white border border-surface-200 text-surface-600 hover:border-brand-300"
@@ -246,20 +246,20 @@ export default function AdminRequests() {
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap mb-1">
-                        <p className="font-semibold text-surface-900">
+                        <p className="font-medium text-surface-900">
                           {r.service?.name}
                         </p>
-                        <span className="font-mono text-xs text-surface-400">
+                        <span className="text-small--light">
                           {r.request_number}
                         </span>
                       </div>
                       <div>
-                        <p className="text-sm text-surface-500">
-                          👤 {r.user?.full_name} - {r.user?.email}
+                        <p className="text-regular">
+                          {r.user?.full_name} - {r.user?.email}
                         </p>
                       </div>
 
-                      <div className="flex flex-wrap gap-3 text-xs text-surface-400 mt-1.5">
+                      <div className="flex flex-wrap gap-3 text-small--light mt-1.5">
                         <span>Qty: {r.quantity}</span>
                         <span>{formatCurrency(r.total_price)}</span>
                         <span>{formatDateTime(r.created_at)}</span>
@@ -267,8 +267,8 @@ export default function AdminRequests() {
                           <span
                             className={`flex items-center gap-1 ${
                               r.file_uploaded_by === "admin"
-                                ? "text-green-600 font-semibold"
-                                : "text-amber-600"
+                                ? "text-green-600 font-medium"
+                                : "text-amber-600 font-medium"
                             }`}
                           >
                             📎{r.file_name}
@@ -334,10 +334,8 @@ export default function AdminRequests() {
                 ["Submitted", formatDateTime(selected.created_at)],
               ].map(([k, v]) => (
                 <div key={k} className="bg-surface-50 rounded-xl p-3">
-                  <p className="text-xs text-surface-400 uppercase font-semibold">
-                    {k}
-                  </p>
-                  <p className="font-semibold text-surface-900 text-sm mt-0.5 break-all">
+                  <p className="text-sm text-surface-900 font-medium">{k}</p>
+                  <p className="font-base text-surface-500 text-sm mt-0.5 break-all">
                     {v || "—"}
                   </p>
                 </div>
@@ -346,10 +344,10 @@ export default function AdminRequests() {
 
             {selected.notes && (
               <div className="bg-surface-50 rounded-xl p-3">
-                <p className="text-xs text-surface-400 uppercase font-semibold mb-1">
+                <p className="text-sm text-surface-900 font-medium mb-1">
                   User Notes
                 </p>
-                <p className="font-semibold text-sm text-surface-900">
+                <p className="font-base text-surface-500 text-sm mt-0.5 break-all">
                   {selected.notes}
                 </p>
               </div>
@@ -369,8 +367,8 @@ export default function AdminRequests() {
                       <p
                         className={`text-xs font-semibold mb-1 ${
                           selected.file_uploaded_by === "admin"
-                            ? "text-brand-700"
-                            : "text-amber-700"
+                            ? "text-brand-600"
+                            : "text-amber-600"
                         }`}
                       >
                         {selected.file_uploaded_by === "admin"
@@ -408,12 +406,12 @@ export default function AdminRequests() {
             )}
 
             {selected.status === "cancelled" ? (
-              <p className="text-xs text-center border border-red-200 text-red-600 italic bg-red-50 rounded-lg p-2.5 mb-3">
-                <span className="font-semibold">Request cancelled by User</span>
+              <p className="text-xs text-center border border-red-200 text-red-500 italic bg-red-50 rounded-lg p-2.5 mb-3">
+                <span className="font-medium">Request cancelled by User</span>
               </p>
             ) : (
               <div className={"border-t border-surface-100 pt-4 space-y-3"}>
-                <h3 className="font-bold text-surface-900">Update Status</h3>
+                <h3 className="font-semibold text-surface-900">Update Status</h3>
                 <div>
                   <label className="label">New Status</label>
                   <select
@@ -434,7 +432,7 @@ export default function AdminRequests() {
                     {!file ? (
                       <>
                         <label className="label">Upload Document</label>
-                        <p className="text-xs text-accent-130 mb-3">
+                        <p className="text-regular mb-3">
                           All required documents must be wrapped in a single
                           file.
                         </p>
@@ -506,11 +504,10 @@ export default function AdminRequests() {
                   </div>
                 )}
 
-
                 <div>
                   <label className="label">
                     Admin Notes{" "}
-                    <span className="text-surface-400 font-normal">
+                    <span className="text-small--light">
                       (visible to user)
                     </span>
                   </label>

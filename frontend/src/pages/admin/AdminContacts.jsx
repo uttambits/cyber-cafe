@@ -36,7 +36,7 @@ export default function AdminContacts() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-brand-600 font-display">Contact Messages</h1>
-          <p className="text-surface-500 text-sm mt-0.5">Customer inquiries and feedback</p>
+          <p className="text-regular mt-0.5">Customer inquiries and feedback</p>
         </div>
         <button onClick={refetch} className="btn-secondary text-sm py-2 px-3">
           <RefreshCw size={14} /> Refresh
@@ -48,7 +48,7 @@ export default function AdminContacts() {
           <button
             key={val}
             onClick={() => { setFilter(val); setPage(1) }}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all ${
               filter === val
                 ? 'bg-brand-600 text-white'
                 : 'bg-white border border-surface-200 text-surface-600 hover:border-brand-300'
@@ -90,17 +90,17 @@ export default function AdminContacts() {
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
-                          <p className={`font-semibold text-sm ${c.is_read ? 'text-surface-700' : 'text-surface-900'}`}>
+                          <p className="font-medium text-sm text-surface-600">
                             {c.name}
                           </p>
                           {!c.is_read && <span className="w-2 h-2 bg-brand-500 rounded-full" />}
                         </div>
-                        <p className="text-xs text-surface-500">{c.email}</p>
+                        <p className="text-xs text-surface-500 mt-1">{c.email}</p>
                       </div>
                     </div>
                     <div className="text-right flex-shrink-0">
-                      <p className="text-xs font-semibold text-surface-700">{c.subject}</p>
-                      <p className="text-xs text-surface-400 mt-0.5">{formatDateTime(c.created_at)}</p>
+                      <p className="text-sm font-medium text-surface-600">{c.subject}</p>
+                      <p className="text-xs text-surface-400 mt-1">{formatDateTime(c.created_at)}</p>
                     </div>
                   </div>
                   <p className="text-xs text-surface-500 mt-2 line-clamp-1 pl-11">{c.message}</p>
@@ -126,25 +126,25 @@ export default function AdminContacts() {
             <div className="grid grid-cols-2 gap-3">
               {[
                 ['From', selected.name],
-                ['Email', selected.email],
                 ['Phone', selected.phone || '—'],
+                ['Subject', selected.subject],
                 ['Received', formatDateTime(selected.created_at)],
               ].map(([k, v]) => (
                 <div key={k} className="bg-surface-50 rounded-xl p-3">
-                  <p className="text-xs text-surface-400 uppercase font-semibold">{k}</p>
-                  <p className="font-semibold text-surface-900 text-sm mt-0.5 break-all">{v}</p>
+                  <p className="text-sm text-surface-900 font-medium">{k}</p>
+                  <p className="font-base text-surface-500 text-sm mt-0.5 break-all">{v}</p>
                 </div>
               ))}
             </div>
 
             <div className="bg-surface-50 rounded-xl p-3">
-              <p className="text-xs text-surface-400 uppercase font-semibold mb-1">Subject</p>
-              <p className="font-semibold text-surface-900">{selected.subject}</p>
+              <p className="text-sm text-surface-900 font-medium mb-1">Email</p>
+              <p className="font-base text-sm text-surface-500">{selected.email}</p>
             </div>
 
             <div className="bg-surface-50 rounded-xl p-4">
-              <p className="text-xs text-surface-400 uppercase font-semibold mb-2">Message</p>
-              <p className="text-sm text-surface-800 leading-relaxed whitespace-pre-wrap">{selected.message}</p>
+              <p className="text-sm text-surface-900 font-medium mb-2">Message</p>
+              <p className="text-sm text-surface-500 leading-relaxed whitespace-pre-wrap">{selected.message}</p>
             </div>
 
             <div className="flex gap-3">
