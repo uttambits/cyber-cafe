@@ -64,8 +64,8 @@ export default function UpdatesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-surface-50 animate-fade-in">
-      <div className="max-w-4xl mx-auto text-center py-4 px-4 mt-8">
+    <div className="min-h-screen bg-surface-50 px-4 animate-fade-in">
+      <div className="max-w-5xl mx-auto text-center py-4 mt-8">
         <h1 className="text-3xl md:text-4xl font-bold text-brand-500 font-display mb-3">
           Daily Updates
         </h1>
@@ -75,8 +75,8 @@ export default function UpdatesPage() {
       </div>
 
       {importantOnes.length > 0 && (
-        <div className=" max-w-6xl mx-auto mt-8 ">
-          <div className="flex items-center gap-3 bg-brand-400 text-white py-2 px-4 mx-4 overflow-hidden rounded-xl">
+        <div className=" max-w-5xl mx-auto mt-8 ">
+          <div className="flex items-center gap-3 bg-brand-400 text-white py-2 px-4 overflow-hidden rounded-xl">
             <span className="flex-shrink-0 flex items-center gap-1.5 font-medium text-sm text-white px-2.5 py-1">
               <AlertTriangle size={12} /> IMPORTANT
             </span>
@@ -96,7 +96,7 @@ export default function UpdatesPage() {
         </div>
       )}
 
-      <div className="max-w-6xl mx-auto px-4 py-10">
+      <div className="max-w-5xl mx-auto py-10">
         <div className="flex flex-col lg:flex-row gap-3 mb-6">
           <div className="relative flex-1">
             <Search

@@ -213,7 +213,7 @@ export default function RegisterPage() {
           <h1 className="text-4xl font-extrabold text-white font-display leading-tight mb-4">
             Your digital services,
             <br />
-            <span className="text-orange-500">simplified.</span>
+            <span className="text-orange-400">simplified.</span>
           </h1>
           <p className="text-surface-200 mb-3">
             Create a free account and manage all your cyber café needs from one

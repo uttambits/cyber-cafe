@@ -1,4 +1,4 @@
-# 🖥️ Shaurya eServices Smart Cyber Café Management System
+# 🖥️ Smart Cyber Café Management System
 
 A full-stack production-ready web application for managing a cyber café — built with React (Vite) + Flask + SQLite/MySQL.
 
@@ -99,6 +99,7 @@ python -m venv .venv
 
 # Activate (Linux/Mac)
 source venv/bin/activate
+
 # Activate (Windows)
 .venv\Scripts\activate
 
@@ -343,7 +344,7 @@ The app includes WhatsApp Chat buttons pre-configured in:
 - **Footer** – "Chat on WhatsApp" button
 - **Contact page** – "Start WhatsApp Chat" button
 
-Update the phone number `919999999999` in these files with your actual WhatsApp business number.
+Update the phone number `+919999999999` in these files with your actual WhatsApp business number.
 
 ---
 

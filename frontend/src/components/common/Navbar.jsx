@@ -36,19 +36,19 @@ export default function Navbar() {
   const inactiveCls = "text-surface-800 hover:text-brand-500";
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-surface-100 shadow-sm">
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+    <header className="sticky top-0 z-50 px-4 bg-white/95 backdrop-blur shadow-sm">
+      <nav className="max-w-5xl mx-auto">
+        <div className="flex items-center justify-between h-14">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2.5 group">
             <div className="w-8 h-8 bg-brand-500 rounded-lg flex items-center justify-center shadow-brand group-hover:bg-brand-700 transition-colors">
               <Wifi size={18} className="text-white" />
             </div>
             <div className="flex flex-col gap-0.5">
-              <span className="font-bold text-lg leading-4 text-surface-900 font-display">
+              <span className="font-bold text-md leading-4 text-brand-900 font-display">
                 Shaurya
               </span>
-              <span className="text-xs leading-none text-brand-500 text-start">
+              <span className="text-xs font-medium leading-[1] text-brand-500 text-start">
                 eServices
               </span>
             </div>
@@ -139,7 +139,7 @@ export default function Navbar() {
                 <Link to="/login" className="btn-secondary text-sm py-2 px-4">
                   Login
                 </Link>
-                <Link to="/register" className="btn-primary text-sm py-2 px-4">
+                <Link to="/register" className="btn-danger text-sm py-2 px-4">
                   Get Started
                 </Link>
               </>

@@ -33,8 +33,8 @@ export default function ServicesPage() {
   });
 
   return (
-    <div className="min-h-screen bg-surface-50 animate-fade-in">
-      <div className="max-w-4xl mx-auto text-center py-4 px-4 mt-8">
+    <div className="min-h-screen bg-surface-50 animate-fade-in px-4">
+      <div className="max-w-5xl mx-auto text-center py-4 mt-8">
         <h1 className="text-3xl md:text-4xl font-bold text-brand-500 font-display mb-3">
           Our Services
         </h1>
@@ -43,7 +43,7 @@ export default function ServicesPage() {
         </p>
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 py-10">
+      <div className="max-w-5xl mx-auto py-10">
         <div className="flex flex-col md:flex-row gap-3 mb-6">
           <div className="relative flex-1">
             <Search
@@ -102,7 +102,7 @@ export default function ServicesPage() {
                   {filtered.length} service{filtered.length !== 1 ? "s" : ""}{" "}
                   found
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3  gap-5">
                   {filtered.map((service) => (
                     <ServiceCard key={service.id} service={service} />
                   ))}

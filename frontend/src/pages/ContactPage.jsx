@@ -61,9 +61,9 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="min-h-screen bg-surface-50 animate-fade-in">
+    <div className="min-h-screen bg-surface-50 px-4 animate-fade-in">
       {/* Header */}
-      <div className="max-w-4xl mx-auto text-center py-4 px-4 mt-8">
+      <div className="max-w-5xl mx-auto text-center py-4 mt-8">
         <h1 className="text-3xl md:text-4xl font-bold text-brand-500 font-display mb-3">
           Get in Touch
         </h1>
@@ -72,7 +72,7 @@ export default function ContactPage() {
         </p>
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 py-10">
+      <div className="max-w-5xl mx-auto py-10">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
           {/* Contact info */}
           <div className="lg:col-span-2 space-y-5">

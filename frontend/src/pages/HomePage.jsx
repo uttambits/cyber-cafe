@@ -139,9 +139,9 @@ export default function HomePage() {
 
   return (
     <div className="animate-fade-in">
-      {/* <section className="relative overflow-hidden text-white py-24 px-4"> */}
-      <section className="relative min-h-[90vh] flex items-center overflow-hidden bg-gradient-to-br from-brand-800 via-brand-600 to-brand-700 text-white py-24 px-4">
-        <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-10 animate-slide-up">
+      <section className="relative min-h-[95vh] flex items-center overflow-hidden bg-gradient-to-br from-brand-800 via-brand-600 to-brand-700 text-white py-24 px-4">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-center animate-slide-up">
+          {/* <div className="w-full flex flex-col items-center lg:items-start text-center lg:text-left order-last lg:order-first"> */}
           <div className="max-w-5xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur border border-white/20 rounded-full px-4 py-1.5 text-xs font-medium mb-6">
               <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse-slow" />
@@ -152,27 +152,25 @@ export default function HomePage() {
             </p>
             <h1 className="text-5xl md:text-7xl font-extrabold font-display leading-tight mb-6">
               Your Smart
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-orange-500">
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">
                 Cyber Café
               </span>
             </h1>
-            <p className="text-md text-surface-50 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-md text-surface-50 max-w-lg mx-auto mb-10 leading-relaxed">
               Printing, scanning, form filling, PC rental — all in one place.
-            </p>
-            <p className="text-md text-surface-100 max-w-2xl mx-auto mb-10 leading-relaxed">
               Book online, track your requests, and skip the queue.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 to="/services"
-                className="btn-primary self-center text-base shadow-brand"
+                className="btn-danger self-center text-base shadow-brand"
               >
                 Explore Services <ArrowRight size={18} />
               </Link>
               {!isAuthenticated && (
                 <Link
                   to="/register"
-                  className="btn-danger self-center text-base border-white/30 text-white hover:bg-white/10"
+                  className="btn-outline self-center text-base border-white/30 text-white hover:bg-white/10"
                 >
                   Create Free Account
                 </Link>
@@ -180,31 +178,41 @@ export default function HomePage() {
               {isAuthenticated && (
                 <Link
                   to="/booking"
-                  className="btn-danger self-center text-base border-white/30 text-white hover:bg-white/10"
+                  className="btn-outline self-center text-base border-white/30 text-white hover:bg-white/10"
                 >
                   Book a PC Slot
                 </Link>
               )}
             </div>
-            {/* <div className="flex flex-wrap gap-6 justify-center mt-12 text-sm text-surface-100">
-              {[
-                "10+ Years of Service",
-                "10,000+ Happy Customers",
-                "100 % Satisfaction",
-                "Fast Turnaround",
-              ].map((b) => (
-                <div key={b} className="flex items-center gap-1.5">
-                  <CheckCircle size={14} className="text-green-400" />
-                  {b}
-                </div>
-              ))}
-            </div> */}
+          </div>
+
+          {/* Image: on top below lg, right column at lg and up */}
+          {/* <div className="w-full max-w-sm mx-auto order-first lg:order-last"> */}
+          <div className="w-full max-w-sm mx-auto">
+            <img
+              src="/images/hero.svg"
+              alt="Hero illustration"
+              className="w-full h-auto object-contain"
+            />
           </div>
         </div>
+        {/* <div className="flex flex-wrap gap-6 justify-center text-sm text-surface-100">
+          {[
+            "10+ Years of Service",
+            "10,000+ Happy Customers",
+            "100 % Satisfaction",
+            "Fast Turnaround",
+          ].map((b) => (
+            <div key={b} className="flex items-center gap-1.5">
+              <CheckCircle size={14} className="text-green-400" />
+              {b}
+            </div>
+          ))}
+        </div> */}
       </section>
 
       <section className="py-20 px-4 bg-white">
-        <div className="max-w-6xl mx-auto">
+        <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="section-title">What We Offer</h2>
             <p className="section-subtitle">
@@ -307,7 +315,7 @@ export default function HomePage() {
       </section>
 
       <section className="py-10 px-4 bg-surface-50 overflow-hidden">
-        <div className="max-w-6xl mx-auto">
+        <div className="max-w-5xl mx-auto">
           <div className="text-center mb-10">
             <span className="inline-block text-xs font-medium tracking-widest text-brand-500 uppercase mb-3">
               Meet the Owner
@@ -454,7 +462,7 @@ function LatestUpdatesSection() {
 
   return (
     <section className="py-20 px-4 bg-white">
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         <div className=" text-center mb-10">
           <div>
             <h2 className="section-title">Daily Updates</h2>

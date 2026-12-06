@@ -42,7 +42,7 @@ export default function LoginPage() {
             <img
               src="/images/welcome.svg"
               alt="Welcome-image"
-              className=" object-cover"
+              className="object-cover"
             />
           </div>
         </div>
@@ -64,7 +64,7 @@ export default function LoginPage() {
                 </div>
               </Link>
             </div>
-            <h1 className="text-2xl font-bold text-orange-500 font-display">
+            <h1 className="text-3xl font-bold text-orange-400 font-display">
               Welcome back
             </h1>
             <p className="text-surface-50 text-sm mt-1">

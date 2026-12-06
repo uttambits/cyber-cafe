@@ -154,7 +154,7 @@ export default function BookingPage() {
   return (
     <div className="min-h-screen bg-surface-50 animate-fade-in">
       {/* Header */}
-      <div className="max-w-4xl mx-auto text-center py-4 px-4 mt-8">
+      <div className="max-w-5xl mx-auto text-center py-4 mt-8">
         <h1 className="text-3xl md:text-4xl font-bold text-brand-500 font-display mb-3">
           Book a PC
         </h1>
@@ -163,7 +163,7 @@ export default function BookingPage() {
         </p>
       </div>
 
-      <div className="max-w-3xl mx-auto px-4 py-10">
+      <div className="max-w-2xl mx-auto py-10">
         <div className="card mb-5">
           <h2 className="font-bold text-surface-900 mb-4 flex items-center gap-2">
             <Calendar size={18} className="text-brand-600" /> Step 1: Select
