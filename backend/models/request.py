@@ -1,9 +1,10 @@
 from extensions import db
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
 
-def utcnow():
-    return datetime.now(timezone.utc)
+def ist_now():
+    return datetime.now(ZoneInfo("Asia/Kolkata"))
 
 
 class Request(db.Model):
@@ -45,8 +46,8 @@ class Request(db.Model):
     payment_status = db.Column(db.String(20), default='unpaid')
     payment_id = db.Column(db.String(100), nullable=True)
 
-    created_at = db.Column(db.DateTime(timezone=True), default=utcnow)
-    updated_at = db.Column(db.DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+    created_at = db.Column(db.DateTime(timezone=True), default=ist_now)
+    updated_at = db.Column(db.DateTime(timezone=True), default=ist_now, onupdate=ist_now)
 
     processor = db.relationship('User', foreign_keys=[processed_by])
 

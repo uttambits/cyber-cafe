@@ -1,6 +1,7 @@
 import random
 import string
 from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 from flask import Blueprint, request, jsonify
 from flask_jwt_extended import (
     create_access_token, create_refresh_token,
@@ -18,6 +19,8 @@ auth_bp = Blueprint('auth', __name__, url_prefix='/api/auth')
 OTP_EXPIRY_MINUTES   = 10  
 OTP_COOLDOWN_SECONDS = 60  
 
+def ist_now():
+    return datetime.now(ZoneInfo("Asia/Kolkata")).replace(tzinfo=None)
 
 def _generate_otp(length: int = 6) -> str:
     """Generate a numeric OTP."""
@@ -215,7 +218,7 @@ def forgot_password():
     recent = (
         OTP.query
         .filter_by(email=email, is_used=False)
-        .filter(OTP.created_at > datetime.utcnow() - timedelta(seconds=OTP_COOLDOWN_SECONDS))
+        .filter(OTP.created_at > ist_now - timedelta(seconds=OTP_COOLDOWN_SECONDS))
         .first()
     )
     if recent:
@@ -230,7 +233,7 @@ def forgot_password():
     otp  = OTP(
         email      = email,
         code       = code,
-        expires_at = datetime.utcnow() + timedelta(minutes=OTP_EXPIRY_MINUTES),
+        expires_at = ist_now + timedelta(minutes=OTP_EXPIRY_MINUTES),
     )
     db.session.add(otp)
     db.session.commit()

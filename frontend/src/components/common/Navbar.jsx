@@ -76,10 +76,14 @@ export default function Navbar() {
           {/* Auth section */}
           <div className="hidden md:flex items-center gap-3">
             {isAuthenticated ? (
-              <div className="relative">
+              <div
+                className="relative"
+                onMouseEnter={() => setDropdownOpen(true)}
+                onMouseLeave={() => setDropdownOpen(false)}
+              >
                 <button
                   onClick={() => setDropdownOpen(!dropdownOpen)}
-                  className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-surface-100 transition-colors"
+                  className="flex items-center gap-2 px-3 py-2 rounded-xl transition-colors" //hover:bg-surface-100
                 >
                   <div className="w-8 h-8 bg-brand-100 rounded-full flex items-center justify-center">
                     <span className="text-brand-700 font-semibold text-sm">
@@ -96,11 +100,11 @@ export default function Navbar() {
                 </button>
 
                 {dropdownOpen && (
-                  <div className="absolute right-0 mt-4 w-48 bg-white rounded-2xl border border-surface-200 shadow-xl py-1.5 z-60 animate-fade-in">
+                  <div className="absolute right-0 mt-0 w-48 bg-white rounded-2xl border border-surface-200 shadow-xl py-1.5 z-60 animate-fade-in">
                     <Link
                       to="/dashboard"
                       onClick={() => setDropdownOpen(false)}
-                      className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-surface-700 hover:bg-surface-50 transition-colors"
+                      className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-surface-700 hover:bg-surface-50 hover:rounded-xl"
                     >
                       <LayoutDashboard size={15} />
                       My Dashboard

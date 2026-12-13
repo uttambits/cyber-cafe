@@ -1,6 +1,7 @@
 from flask import Blueprint, request, jsonify
 from flask_jwt_extended import jwt_required
 from datetime import datetime
+from zoneinfo import ZoneInfo
 from extensions import db
 from models import Update
 from utils.helpers import success_response, error_response, paginate_query
@@ -8,7 +9,7 @@ from utils.decorators import admin_required
 
 updates_bp = Blueprint('updates', __name__, url_prefix='/api/updates')
 
-
+ist_now = datetime.now(ZoneInfo("Asia/Kolkata")).replace(tzinfo=None)
 
 @updates_bp.route('/', methods=['GET'])
 def get_updates():
@@ -26,7 +27,7 @@ def get_updates():
     query = Update.query.filter_by(is_active=True)
 
     query = query.filter(
-        (Update.expires_at == None) | (Update.expires_at > datetime.utcnow())
+        (Update.expires_at == None) | (Update.expires_at > ist_now)
     )
 
     if category:
@@ -59,7 +60,7 @@ def get_latest_updates():
     Returns pinned + important first, then newest.
     """
     updates = Update.query.filter_by(is_active=True).filter(
-        (Update.expires_at == None) | (Update.expires_at > datetime.utcnow())
+        (Update.expires_at == None) | (Update.expires_at > ist_now)
     ).order_by(
         Update.is_pinned.desc(),
         Update.is_important.desc(),

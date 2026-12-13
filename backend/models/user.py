@@ -1,9 +1,9 @@
 from extensions import db, bcrypt
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
-
-def utcnow():
-    return datetime.now(timezone.utc)
+def ist_now():
+    return datetime.now(ZoneInfo("Asia/Kolkata"))
 
 
 class User(db.Model):
@@ -18,8 +18,8 @@ class User(db.Model):
     role = db.Column(db.String(20), default='user', nullable=False)  # 'user' or 'admin'
     is_active = db.Column(db.Boolean, default=True, nullable=False)
     profile_pic = db.Column(db.Text, nullable=True)
-    created_at = db.Column(db.DateTime, default=utcnow)
-    updated_at = db.Column(db.DateTime, default=utcnow, onupdate=utcnow)
+    created_at = db.Column(db.DateTime(timezone=True), default=ist_now)
+    updated_at = db.Column(db.DateTime(timezone=True), default=ist_now, onupdate=ist_now)
 
     requests = db.relationship(
         'Request',

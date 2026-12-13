@@ -4,6 +4,7 @@ import StatCard from "../../components/admin/StatCard";
 import StatusBadge from "../../components/common/StatusBadge";
 import LoadingSpinner from "../../components/common/LoadingSpinner";
 import { formatCurrency, formatDateTime } from "../../utils/helpers";
+import ActivityAreaChart from "../../components/admin/ActivityAreaChart";
 import {
   Users,
   FileText,
@@ -15,39 +16,6 @@ import {
   TrendingUp,
   RefreshCw,
 } from "lucide-react";
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell,
-  Legend,
-} from "recharts";
-
-// import {
-//   Area,
-//   AreaChart,
-//   CartesianGrid,
-//   createHorizontalChart,
-//   Tooltip,
-//   XAxis,
-//   YAxis,
-// } from "recharts";
-// import {
-//   generateMockData,
-//   MockDataType,
-//   RechartsDevtools,
-// } from "@recharts/devtools";
-
-// const data = generateMockData(6, 598905);
-
-// const Typed = createHorizontalChart<MockDataType, string, number>()({ Area, AreaChart, XAxis, YAxis, Tooltip });
-
-const PIE_COLORS = ["#ef4444", "#22c55e", "#f59e0b", "#3b82f6", "#6b7280"];
 
 const GRADIENTS = [
   ["#5eef93", "#016927"], // green
@@ -163,129 +131,7 @@ export default function AdminDashboard() {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="md:col-span-2 card">
-          <h2 className="text-heading mb-4">
-            Requests — Last 7 Days
-          </h2>
-          {/* const AreaChartExample = ({ isAnimationActive = true }) => ( */}
-          {/* <Typed.AreaChart
-            style={{
-              width: "100%",
-              maxWidth: "700px",
-              maxHeight: "70vh",
-              aspectRatio: 1.618,
-            }}
-            responsive
-            data={data}
-            margin={{ top: 10, right: 0, left: 0, bottom: 0 }}
-          >
-            <defs>
-              <linearGradient id="colorUv" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#8884d8" stopOpacity={0.8} />
-                <stop offset="95%" stopColor="#8884d8" stopOpacity={0} />
-              </linearGradient>
-              <linearGradient id="colorPv" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#82ca9d" stopOpacity={0.8} />
-                <stop offset="95%" stopColor="#82ca9d" stopOpacity={0} />
-              </linearGradient>
-            </defs>
-            <CartesianGrid />
-            <Typed.XAxis dataKey="label" />
-            <Typed.YAxis width="auto" />
-            <Tooltip />
-            <Typed.Area
-              type="monotone"
-              dataKey="x"
-              stroke="#8884d8"
-              activeDot={{ stroke: "#8884d8" }}
-              fillOpacity={1}
-              fill="url(#colorUv)"
-              isAnimationActive={isAnimationActive}
-              animationBegin={200}
-              animationDuration={1300}
-            />
-            <Typed.Area
-              type="monotone"
-              dataKey="y"
-              stroke="#82ca9d"
-              activeDot={{ stroke: "#82ca9d" }}
-              fillOpacity={1}
-              fill="url(#colorPv)"
-              isAnimationActive={isAnimationActive}
-            />
-            <RechartsDevtools />
-          </Typed.AreaChart> */}
-          {/* ); */}
-          <ResponsiveContainer width="100%" height={200}>
-            <BarChart
-              data={data.daily_requests}
-              margin={{ top: 0, right: 0, left: -20, bottom: 0 }}
-            >
-              <XAxis
-                dataKey="date"
-                tickFormatter={(d) => d.slice(5)}
-                tick={{ fontSize: 11 }}
-              />
-              <YAxis tick={{ fontSize: 11 }} allowDecimals={false} />
-              <Tooltip
-                formatter={(v) => [v, "Requests"]}
-                labelFormatter={(l) => `Date: ${l}`}
-                contentStyle={{ borderRadius: "10px", fontSize: "12px" }}
-              />
-              <Bar
-                dataKey="count"
-                fill="#0ea5e9"
-                radius={[4, 4, 0, 0]}
-                isAnimationActive={true}
-                animationEasing="ease"
-                animationDuration={1000}
-                animationBegin={100}
-              />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-
-        <div className="card">
-          <h2 className="text-heading mb-4">
-            Status Distribution
-          </h2>
-          {data.status_distribution.length > 0 ? (
-            <ResponsiveContainer width="100%" height={200}>
-              <PieChart>
-                <Pie
-                  data={data.status_distribution}
-                  dataKey="count"
-                  nameKey="status"
-                  cx="50%"
-                  cy="50%"
-                  outerRadius={70}
-                  label={({ status, percent }) =>
-                    `${status} ${(percent * 100).toFixed(0)}%`
-                  }
-                  labelLine={false}
-                  fontSize={10}
-                  isAnimationActive={true}
-                  animationEasing="ease"
-                  animationDuration={1000}
-                  animationBegin={100}
-                >
-                  {data.status_distribution.map((_, i) => (
-                    <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />
-                  ))}
-                </Pie>
-                <Tooltip
-                  contentStyle={{ borderRadius: "10px", fontSize: "12px" }}
-                />
-              </PieChart>
-            </ResponsiveContainer>
-          ) : (
-            <div className="flex items-center justify-center h-48 text-light">
-              No data yet
-            </div>
-          )}
-        </div>
-      </div>
+      <ActivityAreaChart data={data} />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="card">
@@ -295,12 +141,15 @@ export default function AdminDashboard() {
           ) : (
             <div className="space-y-3">
               {data.service_popularity.map(({ name, count }, i) => (
-                <div key={name}>
+                <div
+                  key={name}
+                  className="flex flex-col p-3 bg-surface-50 rounded-xl"
+                >
                   <div className="flex justify-between text-sm mb-2">
-                    <span className="text-regular">{name}</span>
-                    <span className="text-regular">{count} requests</span>
+                    <span className="font-medium text-surface-600 text-sm truncate">{name}</span>
+                    <span className="font-medium text-surface-600 text-sm truncate">{count}</span>
                   </div>
-                  <div className="h-2 bg-surface-100 rounded-full overflow-hidden mb-4">
+                  <div className="h-2 bg-surface-100 rounded-full overflow-hidden">
                     <div
                       key={i}
                       className="h-full  rounded-full transition-all"

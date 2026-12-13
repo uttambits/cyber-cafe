@@ -8,7 +8,9 @@ from models import Request, User
 from utils.helpers import success_response, error_response, allowed_file
 from utils.decorators import admin_required
 from datetime import datetime
+from zoneinfo import ZoneInfo
 
+ist_now = datetime.now(ZoneInfo("Asia/Kolkata"))
 upload_bp = Blueprint('upload', __name__, url_prefix='/api/upload')
 
 
@@ -50,7 +52,7 @@ def upload_file_for_request(request_id):
 
     original_filename = secure_filename(file.filename)
     ext = original_filename.rsplit('.', 1)[1].lower() if '.' in original_filename else 'bin'
-    unique_filename = f"{uuid.uuid4().hex}_{int(datetime.utcnow().timestamp())}.{ext}"
+    unique_filename = f"{uuid.uuid4().hex}_{int(ist_now.timestamp())}.{ext}"
 
     upload_path = get_upload_path()
     save_path = os.path.join(upload_path, unique_filename)

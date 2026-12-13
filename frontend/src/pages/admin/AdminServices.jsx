@@ -246,7 +246,7 @@ export default function AdminServices() {
             </Link>
             <Link
               onClick={() => handleDelete(serviceId)}
-              className="btn-primary justify-center"
+              className="btn-primary bg-red-500 hover:bg-red-600 justify-center"
             >
               Yes, delete
             </Link>

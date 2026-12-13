@@ -53,7 +53,7 @@ export default function ContactPage() {
   };
 
   function WhatsApp() {
-    const phoneNumber = "918809253188";
+    const phoneNumber = "918540906167";
     const message = "Hi Shaurya eServices, \n\nI need your assistance!";
     const encodedMessage = encodeURIComponent(message);
     const whatsAppLink = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
@@ -90,8 +90,8 @@ export default function ContactPage() {
                   {
                     icon: Phone,
                     label: "Phone",
-                    value: "+91 88092 53188",
-                    href: "tel:+918809253188",
+                    value: "+91 85409 06167",
+                    href: "tel:+918540906167",
                   },
                   {
                     icon: Mail,

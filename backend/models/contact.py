@@ -1,9 +1,9 @@
 from extensions import db
-from datetime import datetime, timezone
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
-
-def utcnow():
-    return datetime.now(timezone.utc)
+def ist_now():
+    return datetime.now(ZoneInfo("Asia/Kolkata"))
 
 
 class Contact(db.Model):
@@ -19,7 +19,7 @@ class Contact(db.Model):
     is_read = db.Column(db.Boolean, default=False)
     reply = db.Column(db.Text, nullable=True)
     replied_at = db.Column(db.DateTime, nullable=True)
-    created_at = db.Column(db.DateTime, default=utcnow)
+    created_at = db.Column(db.DateTime(timezone=True), default=ist_now)
 
     def to_dict(self):
         return {

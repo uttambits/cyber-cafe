@@ -21,10 +21,10 @@ export default function Modal({ isOpen, onClose, title, message, children }) {
     >
       <div className="flex items-center justify-center p-4">
         <div className="card max-w-md w-full text-center p-8">
-          <div className="w-16 h-16 bg-brand-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <X size={32} className="text-brand-700" />
+          <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <X size={32} className="text-red-500" />
           </div>
-          <h2 className="text-2xl font-bold font-display text-surface-900 mb-4">
+          <h2 className="text-2xl font-semibold font-display text-surface-900 mb-4">
             {title}
           </h2>
           <p className="text-sm text-surface-500 mb-8">

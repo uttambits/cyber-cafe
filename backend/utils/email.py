@@ -99,7 +99,7 @@ def send_otp_email(to_email: str, otp_code: str, full_name: str = '') -> bool:
           <tr>
             <td style="background:linear-gradient(135deg,#0c4a6e,#0369a1);padding:32px 40px;text-align:center;">
               <p style="margin:0;font-size:22px;font-weight:800;color:#ffffff;letter-spacing:-0.3px;">
-                🖥️ NetZone Cyber Café
+                🖥️ Shaurya eServices
               </p>
               <p style="margin:8px 0 0;font-size:13px;color:#bae6fd;">Password Reset Request</p>
             </td>

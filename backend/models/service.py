@@ -1,9 +1,9 @@
 from extensions import db
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
-
-def utcnow():
-    return datetime.now(timezone.utc)
+def ist_now():
+    return datetime.now(ZoneInfo("Asia/Kolkata"))
 
 
 class Service(db.Model):
@@ -21,8 +21,8 @@ class Service(db.Model):
     is_active = db.Column(db.Boolean, default=True)
     requires_upload = db.Column(db.Boolean, default=False)
     turnaround_time = db.Column(db.String(50), nullable=True)
-    created_at = db.Column(db.DateTime, default=utcnow)
-    updated_at = db.Column(db.DateTime, default=utcnow, onupdate=utcnow)
+    created_at = db.Column(db.DateTime(timezone=True), default=ist_now)
+    updated_at = db.Column(db.DateTime(timezone=True), default=ist_now, onupdate=ist_now)
 
     requests = db.relationship('Request', backref='service', lazy=True)
 

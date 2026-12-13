@@ -1,6 +1,9 @@
 from extensions import db
 from datetime import datetime
+from zoneinfo import ZoneInfo
 
+def ist_now():
+    return datetime.now(ZoneInfo("Asia/Kolkata")).replace(tzinfo=None)
 
 class OTP(db.Model):
     """
@@ -15,11 +18,11 @@ class OTP(db.Model):
     code       = db.Column(db.String(6),   nullable=False)        
     is_used    = db.Column(db.Boolean,     nullable=False, default=False)
     expires_at = db.Column(db.DateTime,    nullable=False)      
-    created_at = db.Column(db.DateTime,    nullable=False, default=datetime.utcnow)
+    created_at = db.Column(db.DateTime,    nullable=False, default=ist_now)
 
     def is_valid(self):
         """Return True if OTP is not used and not expired."""
-        return not self.is_used and datetime.utcnow() < self.expires_at
+        return not self.is_used and ist_now() < self.expires_at
 
     def to_dict(self):
         return {

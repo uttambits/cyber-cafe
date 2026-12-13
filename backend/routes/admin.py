@@ -27,6 +27,44 @@ def calc_trend(this_period, last_period):
         return 100 if this_period > 0 else 0
     return round(((this_period - last_period) / last_period) * 100)
 
+def build_daily_activity(days=30):
+    """
+    Requests + bookings created per day for the last `days` days.
+
+    Uses ONE grouped query per table (2 total) instead of one COUNT per day.
+    Days with no activity are filled with 0 so the chart line is continuous.
+    """
+    today = date.today()
+    start = today - timedelta(days=days - 1)
+
+    def counts_by_day(model, *extra_filters):
+        day_col = func.date(model.created_at)
+        rows = (
+            db.session.query(day_col, func.count(model.id))
+            .filter(day_col >= start, *extra_filters)
+            .group_by(day_col)
+            .all()
+        )
+        # str() works whether the driver returns a date (PostgreSQL) or string (SQLite)
+        return {str(day): count for day, count in rows}
+
+    requests_by_day = counts_by_day(Request)
+    bookings_by_day = counts_by_day(
+        Booking, Booking.status != Booking.STATUS_CANCELLED
+    )
+    users_by_day = counts_by_day(User, User.role == 'user')
+
+    activity = []
+    for i in range(days - 1, -1, -1):
+        d = (today - timedelta(days=i)).isoformat()
+        activity.append({
+            'date':     d,
+            'requests': requests_by_day.get(d, 0),
+            'bookings': bookings_by_day.get(d, 0),
+            'users':    users_by_day.get(d, 0),  
+        })
+    return activity
+
 
 @admin_bp.route('/dashboard', methods=['GET'])
 @jwt_required()
@@ -179,6 +217,7 @@ def get_dashboard():
         'service_popularity': [{'name': s.name, 'count': s.request_count} for s in service_stats],
         'status_distribution': [{'status': s.status, 'count': s.count} for s in status_distribution],
         'daily_requests': daily_requests,
+        'daily_activity': build_daily_activity(30),
     }))
 
 

@@ -1,9 +1,10 @@
 from extensions import db
-from datetime import datetime, timezone
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 
-def utcnow():
-    return datetime.now(timezone.utc)
+def ist_now():
+    return datetime.now(ZoneInfo("Asia/Kolkata"))
 
 
 class BookingSettings(db.Model):
@@ -15,7 +16,7 @@ class BookingSettings(db.Model):
     opening_hour    = db.Column(db.Integer,  nullable=False, default=8)   # 0-23
     closing_hour    = db.Column(db.Integer,  nullable=False, default=22)  # 0-23
     max_hours_per_booking = db.Column(db.Integer, nullable=False, default=4)
-    updated_at      = db.Column(db.DateTime, default=utcnow, onupdate=utcnow)
+    updated_at      = db.Column(db.DateTime(timezone=True), default=ist_now)
 
     def to_dict(self):
         return {

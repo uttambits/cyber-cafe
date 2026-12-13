@@ -107,7 +107,6 @@ export default function AdminUpdates() {
           return;
         }
         toast.success("Update saved");
-
       } else {
         const res = await updatesAPI.create(payload);
         if (!res?.data?.[0]?.success) {
@@ -208,8 +207,8 @@ export default function AdminUpdates() {
                     "Category",
                     "Flags",
                     "Link",
-                    "Expires",
                     "Created",
+                    "Expires",
                     "Actions",
                   ].map((h) => (
                     <th
@@ -301,10 +300,10 @@ export default function AdminUpdates() {
                         )}
                       </td>
                       <td className="px-4 py-3 text-surface-500 text-xs whitespace-nowrap">
-                        {u.expires_at ? formatDate(u.expires_at) : "—"}
+                        {formatDate(u.created_at)}
                       </td>
                       <td className="px-4 py-3 text-surface-500 text-xs whitespace-nowrap">
-                        {formatDate(u.created_at)}
+                        {u.expires_at ? formatDate(u.expires_at) : "—"}
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-1">
@@ -356,7 +355,7 @@ export default function AdminUpdates() {
                 </Link>
                 <Link
                   onClick={() => handleDelete(updateId)}
-                  className="btn-primary justify-center"
+                  className="btn-primary bg-red-500 hover:bg-red-600 justify-center"
                 >
                   Yes, delete
                 </Link>

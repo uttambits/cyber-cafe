@@ -5,6 +5,7 @@ from models import Request, Service, User
 from utils.helpers import success_response, error_response, generate_request_number, paginate_query
 from utils.decorators import admin_required
 from datetime import datetime,timedelta, date
+from zoneinfo import ZoneInfo
 
 requests_bp = Blueprint('requests', __name__, url_prefix='/api/requests')
 
@@ -166,7 +167,7 @@ def admin_update_status(request_id):
     if data.get('admin_notes'):
         req.admin_notes = data['admin_notes']
     if new_status == Request.STATUS_COMPLETED:
-        req.completed_at = datetime.utcnow()
+        req.completed_at = datetime.now(ZoneInfo("Asia/Kolkata")).replace(tzinfo=None)
 
     db.session.commit()
     return jsonify(*success_response(req.to_dict(include_service=True, include_user=True), 'Status updated'))

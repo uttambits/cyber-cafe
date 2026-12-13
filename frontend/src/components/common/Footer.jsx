@@ -3,7 +3,7 @@ import { Wifi, MapPin, Phone, Mail, Clock } from "lucide-react";
 
 export default function Footer() {
   function WhatsApp() {
-    const phoneNumber = "918809253188";
+    const phoneNumber = "918540906167";
     const message = "Hello Shaurya eServices, \n\nI need your help!";
     const encodedMessage = encodeURIComponent(message);
     const whatsAppLink = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
@@ -113,10 +113,10 @@ export default function Footer() {
               <li className="flex items-center gap-2.5">
                 <Phone size={14} className="text-surface-600 flex-shrink-0" />
                 <a
-                  href="tel:+918809253188"
+                  href="tel:+918540906167"
                   className="hover:underline hover:text-brand-500 transition-colors"
                 >
-                  +91 88092 53188
+                  +91 85409 06167
                 </a>
               </li>
               <li className="flex items-center gap-2.5">

@@ -1,10 +1,9 @@
 from extensions import db
-from datetime import datetime, timezone
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
-
-def utcnow():
-    return datetime.now(timezone.utc)
-
+def ist_now():
+    return datetime.now(ZoneInfo("Asia/Kolkata"))
 
 class Booking(db.Model):
     """Computer slot booking model."""
@@ -34,8 +33,8 @@ class Booking(db.Model):
     notes = db.Column(db.Text, nullable=True)
     is_paid = db.Column(db.Boolean, default=False, nullable=False)
 
-    created_at = db.Column(db.DateTime, default=utcnow)
-    updated_at = db.Column(db.DateTime, default=utcnow, onupdate=utcnow)
+    created_at = db.Column(db.DateTime(timezone=True), default=ist_now)
+    updated_at = db.Column(db.DateTime(timezone=True), default=ist_now, onupdate=ist_now)
 
     def to_dict(self, include_user=False):
         data = {

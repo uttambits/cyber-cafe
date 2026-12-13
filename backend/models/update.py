@@ -1,7 +1,9 @@
 from extensions import db
 from datetime import datetime, timezone
-def utcnow():
-    return datetime.now(timezone.utc)
+from zoneinfo import ZoneInfo
+
+def ist_now():
+    return datetime.now(ZoneInfo("Asia/Kolkata")).replace(tzinfo=None)
 
 
 class Update(db.Model):
@@ -24,30 +26,21 @@ class Update(db.Model):
     is_pinned    = db.Column(db.Boolean,     default=False,  nullable=False, index=True)
     is_active    = db.Column(db.Boolean,     default=True,   nullable=False, index=True)
     link         = db.Column(db.String(500), nullable=True)   
-    expires_at   = db.Column(db.DateTime,    nullable=True)  
-    created_at   = db.Column(db.DateTime,    default=utcnow, nullable=False)
-    updated_at   = db.Column(db.DateTime,    default=utcnow, onupdate=utcnow, nullable=False)
+    expires_at   = db.Column(db.DateTime,    nullable=True)
+    created_at = db.Column(db.DateTime(timezone=True), default=ist_now, nullable=False)
+    updated_at = db.Column(db.DateTime(timezone=True), default=ist_now, onupdate=ist_now, nullable=False)
 
     def is_new(self):
         """Returns True if posted within last 3 days."""
-        delta = datetime.utcnow() - self.created_at
-        return delta.days < 3
+        created = self.created_at.replace(tzinfo=None) if self.created_at.tzinfo else self.created_at
+        return (ist_now() - created).days < 3
 
     def is_expired(self):
         """Returns True if update has passed its expiry date."""
         if self.expires_at is None:
             return False
-        return datetime.utcnow() > self.expires_at
-
-    def is_new(self):
-        """True if posted within the last 3 days."""
-        return (datetime.utcnow() - self.created_at).days < 3
- 
-    def is_expired(self):
-        """True if the update has passed its expiry date."""
-        if self.expires_at is None:
-            return False
-        return datetime.utcnow() > self.expires_at
+        expires = self.expires_at.replace(tzinfo=None) if self.expires_at.tzinfo else self.expires_at
+        return ist_now() > expires
 
     def to_dict(self):
         return {

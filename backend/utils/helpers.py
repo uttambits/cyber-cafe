@@ -1,27 +1,32 @@
 import os
 import uuid
 from datetime import datetime
+from zoneinfo import ZoneInfo
 from flask import current_app
 
+ist_now = datetime.now(ZoneInfo("Asia/Kolkata"))
 
 def generate_request_number():
-    """Generate unique request number like REQ-2024-00001."""
+    """Generate unique request number like REQ-YYMMDD0001 in IST."""
     from models import Request
-    year = datetime.utcnow().year
+    date_str = ist_now.strftime('%y%m%d')
+    prefix = f'REQ-{date_str}'
     count = Request.query.filter(
-        Request.request_number.like(f'REQ-{year}-%')
+        Request.request_number.like(f'{prefix}%')
     ).count()
-    return f'REQ-{year}-{str(count + 1).zfill(5)}'
+    return f'{prefix}{str(count + 1).zfill(4)}'
 
 
 def generate_booking_number():
-    """Generate unique booking number like BKG-2024-00001."""
+    """Generate unique booking number like BKG-YYMMDD0001."""
     from models import Booking
-    year = datetime.utcnow().year
+    ist_now = datetime.now(ZoneInfo("Asia/Kolkata"))
+    date_str = ist_now.strftime('%y%m%d')
+    prefix = f'BKG-{date_str}'
     count = Booking.query.filter(
-        Booking.booking_number.like(f'BKG-{year}-%')
+        Booking.booking_number.like(f'{prefix}%')
     ).count()
-    return f'BKG-{year}-{str(count + 1).zfill(5)}'
+    return f'BKG-{prefix}-{str(count + 1).zfill(5)}'
 
 
 def allowed_file(filename):
@@ -35,7 +40,7 @@ def allowed_file(filename):
 def secure_filename_custom(filename):
     """Generate a secure unique filename."""
     ext = filename.rsplit('.', 1)[1].lower() if '.' in filename else 'bin'
-    unique_name = f"{uuid.uuid4().hex}_{int(datetime.utcnow().timestamp())}.{ext}"
+    unique_name = f"{uuid.uuid4().hex}_{int(ist_now.timestamp())}.{ext}"
     return unique_name
 
 
