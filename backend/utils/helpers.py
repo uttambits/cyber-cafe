@@ -26,7 +26,7 @@ def generate_booking_number():
     count = Booking.query.filter(
         Booking.booking_number.like(f'{prefix}%')
     ).count()
-    return f'BKG-{prefix}-{str(count + 1).zfill(5)}'
+    return f'{prefix}{str(count + 1).zfill(4)}'
 
 
 def allowed_file(filename):

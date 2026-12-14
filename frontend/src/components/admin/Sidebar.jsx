@@ -1,5 +1,7 @@
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import { createPortal } from "react-dom";
+import PopUp from "../common/PopUp";
 import {
   LayoutDashboard,
   Users,
@@ -14,6 +16,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
 } from "lucide-react";
+import { useState } from "react";
 
 const nav = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard, end: true },
@@ -36,10 +39,12 @@ export default function AdminSidebar({
 
   // The mobile drawer is always full width; collapse only applies on desktop
   const isCollapsed = collapsed && !mobile;
+  const [popUp, setPopUp] = useState(false);
 
   const handleLogout = () => {
     logout();
     navigate("/");
+    setPopUp(false);
   };
 
   const widthClass = mobile ? "w-full" : isCollapsed ? "w-[70px]" : "w-60";
@@ -91,7 +96,7 @@ export default function AdminSidebar({
             title="Home"
             className="flex items-center gap-2.5 group "
           >
-            <div className="w-8 h-8 bg-brand-700 rounded-lg flex items-center justify-center">
+            <div className="w-8 h-8 bg-brand-400 rounded-lg flex items-center justify-center">
               <Wifi size={18} className="text-white" />
             </div>
           </Link>
@@ -100,38 +105,12 @@ export default function AdminSidebar({
               <p className="font-semibold text-white font-display text-sm truncate">
                 Shaurya eServices
               </p>
-              <p className="text-xs text-surface-200 truncate">
-                Management Panel
+              <p className="text-xs font-semibold text-orange-400 truncate">
+                Management Portal
               </p>
             </div>
           )}
         </div>
-
-        {/* User */}
-        {/* <div className="py-3 px-3 border-b border-surface-300">
-          <div
-            className={`flex items-center gap-2.5 py-2 rounded-xl ${
-              isCollapsed ? "justify-center px-0" : "bg-brand-400 px-2"
-            }`}
-            title={isCollapsed ? user?.full_name : undefined}
-          >
-            <div className="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center flex-shrink-0">
-              <span className="text-white font-bold text-sm">
-                {user?.full_name?.[0]?.toUpperCase()}
-              </span>
-            </div>
-            {!isCollapsed && (
-              <div className="min-w-0">
-                <p className="text-orange-500 font-semibold text-xs truncate">
-                  Welcome, {user?.full_name}
-                </p>
-                <p className="text-white text-xs truncate">
-                  {user?.email}
-                </p>
-              </div>
-            )}
-          </div>
-        </div> */}
 
         {/* Nav */}
         <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto overflow-x-hidden">
@@ -163,27 +142,15 @@ export default function AdminSidebar({
           ))}
         </nav>
 
-        {/* Logout */}
-        {/* <div className="px-4 py-3 mb-3 border-b border-surface-300"></div> */}
-        {/* <div className="px-3 py-3 border-t border-surface-300">
-          <button
-            onClick={handleLogout}
-            title={isCollapsed ? "Logout" : undefined}
-            className={`flex items-center gap-3 py-2.5 rounded-xl text-sm font-medium text-surface-200 hover:text-accent-330 hover:bg-accent-330/15 transition-all w-full ${
-              isCollapsed ? "justify-center px-0" : "px-3"
-            }`}
-          >
-            <LogOut size={isCollapsed ? 20 : 16} className="flex-shrink-0" />
-            {!isCollapsed && "Logout"}
-          </button>
-        </div> */}
-        {/* User */}
         <div className="py-3 px-3 border-t border-surface-300">
           <div
+            onClick={isCollapsed ? () => setPopUp(true) : undefined}
             className={`flex items-center gap-2.5 py-2 rounded-xl ${
-              isCollapsed ? "justify-center px-0" : "bg-brand-300 px-2"
+              isCollapsed
+                ? "justify-center px-0 cursor-pointer hover:bg-brand-400 transition-colors"
+                : "bg-brand-400 px-2"
             }`}
-            title={isCollapsed ? user?.full_name : `${user?.email}`}
+            title={isCollapsed ? "Logout" : `${user?.email}`}
           >
             <div className="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center flex-shrink-0">
               <span className="text-white font-bold text-sm">
@@ -191,16 +158,54 @@ export default function AdminSidebar({
               </span>
             </div>
             {!isCollapsed && (
-              <div className="min-w-0">
-                <p className="text-orange-500 font-semibold text-xs truncate">
-                  Welcome, {user?.full_name}
-                </p>
-                <p className="text-white text-xs truncate">
-                  {user?.email}
-                </p>
-              </div>
+              <>
+                <div className="min-w-0">
+                  <p className="text-orange-400 font-semibold text-xs truncate">
+                    Welcome, {user?.full_name}
+                  </p>
+                  <p className="text-white text-xs truncate">{user?.email}</p>
+                </div>
+                <button
+                  onClick={() => setPopUp(true)}
+                  title="Logout"
+                  className="rounded-lg p-2 border border-brand-300 text-sm font-medium text-surface-200  hover:bg-orange-500 transition-all"
+                >
+                  <LogOut
+                    size={isCollapsed ? 20 : 16}
+                    className="flex-shrink-0"
+                  />
+                </button>
+              </>
             )}
           </div>
+
+          {popUp &&
+            createPortal(
+              <PopUp
+                isOpen={!!popUp}
+                onClose={() => setPopUp(false)}
+                title="Logout"
+                message="logout"
+              >
+                <div className="flex items-center justify-center gap-5">
+                  <button
+                    type="button"
+                    onClick={() => setPopUp(false)}
+                    className="btn-secondary justify-center"
+                  >
+                    No, keep it
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="btn-primary bg-red-500 hover:bg-red-600 justify-center"
+                  >
+                    Yes, logout
+                  </button>
+                </div>
+              </PopUp>,
+              document.body,
+            )}
         </div>
       </div>
     </aside>

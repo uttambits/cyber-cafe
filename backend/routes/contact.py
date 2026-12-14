@@ -16,7 +16,7 @@ def submit_contact():
     if not data:
         return jsonify(*error_response('No data provided'))
 
-    valid, msg = validate_required_fields(data, ['name', 'email', 'subject', 'message'])
+    valid, msg = validate_required_fields(data, ['name', 'email', 'phone', 'subject', 'message'])
     if not valid:
         return jsonify(*error_response(msg))
 
@@ -24,8 +24,8 @@ def submit_contact():
     if not valid:
         return jsonify(*error_response(msg))
 
-    if len(data['message'].strip()) < 10:
-        return jsonify(*error_response('Message must be at least 10 characters long'))
+    if len(data['phone'].strip()) < 10:
+        return jsonify(*error_response('Phone must be at least 10 characters long'))
 
     contact = Contact(
         name=data['name'].strip(),

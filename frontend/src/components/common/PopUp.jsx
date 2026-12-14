@@ -28,7 +28,7 @@ export default function Modal({ isOpen, onClose, title, message, children }) {
             {title}
           </h2>
           <p className="text-sm text-surface-500 mb-8">
-            You are going to {message}!
+            Are you sure you want to {message}?
           </p>
           {children}
         </div>

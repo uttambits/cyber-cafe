@@ -5,7 +5,7 @@ import { getErrorMessage } from "../utils/helpers";
 import { Eye, EyeOff, Wifi, LogIn } from "lucide-react";
 import toast from "react-hot-toast";
 import LoadingSpinner from "../components/common/LoadingSpinner";
-// import {HeroBackground} from "./HomePage";
+import HeroBackground from "../components/common/HeroBackground";
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -35,9 +35,9 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-brand-800 via-brand-500 to-brand-600 flex items-center justify-center px-4 py-4">
-      {/* <HeroBackground /> */}
-      <div className="w-full max-w-lg grid grid-cols-1 lg:grid-cols-2 lg:max-w-4xl gap-20 animate-slide-up">
+    <div className="relative min-h-screen  flex items-center justify-center px-4 py-4">
+      <HeroBackground />
+      <div className="relative w-full max-w-lg grid grid-cols-1 lg:grid-cols-2 lg:max-w-4xl gap-20 animate-slide-up">
         {/* Left panel */}
         <div className="hidden lg:flex flex-col justify-center">
           <div>
@@ -66,12 +66,12 @@ export default function LoginPage() {
                 </div>
               </Link>
             </div>
-            {/* <h1 className="text-3xl font-bold text-orange-500 font-display">
+            <h1 className="text-3xl font-bold text-orange-500 font-display">
               Welcome back
             </h1>
             <p className="text-surface-50 text-sm mt-1">
               Sign in to your account
-            </p> */}
+            </p>
           </div>
 
           <div className="bg-white rounded-2xl shadow-2xl p-8">

@@ -14,6 +14,7 @@ import {
 import toast from "react-hot-toast";
 import api from "../api/axios";
 import LoadingSpinner from "../components/common/LoadingSpinner";
+import HeroBackground from "../components/common/HeroBackground";
 import { getErrorMessage } from "../utils/helpers";
 
 const STEPS = [
@@ -37,7 +38,7 @@ function StepIndicator({ current }) {
                   done
                     ? "bg-green-500 border-green-500"
                     : active
-                      ? "bg-brand-600 border-brand-600"
+                      ? "bg-brand-500 border-brand-500"
                       : "bg-white border-surface-300"
                 }`}
               >
@@ -53,7 +54,7 @@ function StepIndicator({ current }) {
               <p
                 className={`text-xs mt-1.5 font-medium whitespace-nowrap ${
                   active
-                    ? "text-brand-600"
+                    ? "text-brand-500"
                     : done
                       ? "text-green-600"
                       : "text-surface-400"
@@ -267,7 +268,7 @@ function StepOTP({ email, onSuccess, onBack }) {
             type="button"
             onClick={handleResend}
             disabled={resending}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700 transition-colors disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-500 hover:text-brand-600 transition-colors disabled:opacity-50"
           >
             {resending ? (
               <>
@@ -482,8 +483,9 @@ export default function ForgotPasswordPage() {
   const [resetToken, setResetToken] = useState("");
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-brand-800 via-brand-500 to-brand-600 flex items-center justify-center px-4 py-4">
-      <div className="w-full max-w-lg grid grid-cols-1 lg:grid-cols-2 lg:max-w-4xl gap-16 animate-slide-up">
+    <div className="relative min-h-screen  flex items-center justify-center px-4 py-4">
+      <HeroBackground />
+      <div className="relative w-full max-w-lg grid grid-cols-1 lg:grid-cols-2 lg:max-w-4xl gap-20 animate-slide-up">
         <div className="bg-white rounded-2xl shadow-2xl p-8">
           {step < 4 && <StepIndicator current={step} />}
 

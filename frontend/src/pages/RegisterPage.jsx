@@ -5,6 +5,7 @@ import { getErrorMessage } from "../utils/helpers";
 import { Eye, EyeOff, Wifi, UserPlus, CheckCircle } from "lucide-react";
 import toast from "react-hot-toast";
 import LoadingSpinner from "../components/common/LoadingSpinner";
+import HeroBackground from "../components/common/HeroBackground";
 
 const perks = [
   "No more waiting in line",
@@ -52,27 +53,12 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-brand-800 via-brand-500 to-brand-600 flex items-center justify-center px-4 py-4">
-      <div className="w-full max-w-lg grid grid-cols-1 lg:grid-cols-2 lg:max-w-4xl gap-16 animate-slide-up">
+    <div className="relative min-h-screen  flex items-center justify-center px-4 py-4">
+      <HeroBackground />
+      <div className="relative w-full max-w-lg grid grid-cols-1 lg:grid-cols-2 lg:max-w-4xl gap-20 animate-slide-up">
         {/* Left panel */}
         {/* Form */}
         <div>
-          <div className="text-center mb-6 lg:hidden">
-            <Link to="/" className="inline-flex items-center gap-2.5">
-              <div className="w-9 h-9 bg-brand-600 rounded-xl flex items-center justify-center">
-                <Wifi size={18} className="text-white" />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-bold text-lg leading-4 text-white font-display">
-                  Shaurya
-                </span>
-                <span className="text-xs leading-none text-brand-600 text-start">
-                  eServices
-                </span>
-              </div>
-            </Link>
-          </div>
-
           <div className="bg-white rounded-2xl shadow-2xl p-8">
             <div className="mb-6 text-center">
               <h2 className="text-2xl font-semibold text-brand-500 font-display">
@@ -213,7 +199,7 @@ export default function RegisterPage() {
           <h1 className="text-4xl font-extrabold text-white font-display leading-tight mb-4">
             Your digital services,
             <br />
-            <span className="text-orange-400">simplified.</span>
+            <span className="text-orange-500">simplified.</span>
           </h1>
           <p className="text-surface-200 mb-3">
             Create a free account and manage all your cyber café needs from one
@@ -225,10 +211,7 @@ export default function RegisterPage() {
                 key={p}
                 className="flex items-center gap-3 text-surface-200 text-sm"
               >
-                <CheckCircle
-                  size={16}
-                  className="text-white flex-shrink-0"
-                />
+                <CheckCircle size={16} className="text-white flex-shrink-0" />
                 {p}
               </li>
             ))}

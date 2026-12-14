@@ -1,19 +1,9 @@
-// frontend/src/components/home/OwnerSectionSvg.jsx   (NEW FILE)
-import { CheckCircle } from "lucide-react";
-
-// ── Edit your details here ───────────────────────────────────────────────────
 const OWNER = {
   name: "Uttam Kumar",
   business: "Shaurya eServices",
   since: 2014,
   photo: null, // e.g. '/owner-photo.jpg' (put the file in /public) — replaces the avatar
 };
-
-const highlights = [
-  "10+ Years Experience",
-  "10,000+ Customers Served",
-  "100% Satisfaction",
-];
 
 // Inline SVG illustration — no image files needed, scales to any width
 function OwnerIllustration({ name, business, photo }) {
@@ -214,12 +204,10 @@ export default function OwnerSectionSvg() {
 
   return (
     <section className="py-20 px-4 bg-surface-50 overflow-hidden">
-        <div className="text-center mb-10">
-          <h2 className="section-title">Meet the Owner</h2>
-          <p className="section-subtitle">
-            The Person Behind Shaurya eServices
-          </p>
-        </div>
+      <div className="text-center mb-10">
+        <h2 className="section-title">Meet the Owner</h2>
+        <p className="section-subtitle">The Person Behind Shaurya eServices</p>
+      </div>
       <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-10 rounded-3xl bg-gradient-to-br from-brand-50 via-white to-brand-50 border border-brand-100 p-8 sm:p-12 lg:p-16 ">
         {/* Left: illustration + name */}
         <div className="text-center">
@@ -233,8 +221,8 @@ export default function OwnerSectionSvg() {
         </div>
 
         {/* Right: story */}
-        <div className="text-center md:text-left">
-          <h2 className="section-title text-2xl mb-4 -mt-4">
+        <div className="flex flex-col items-center justify-center text-left h-full">
+          <h2 className="section-title text-xl mb-4">
             Passionate about helping people access digital services.
           </h2>
 
@@ -252,10 +240,8 @@ export default function OwnerSectionSvg() {
             services in our area.
           </p>
 
-          <div className="pt-5 border-t border-brand-100">
-            <p className="font-display italic text-xl text-brand-600">
-              {name}
-            </p>
+          <div className="w-full pt-5 border-t border-brand-100">
+            <p className="font-display italic text-xl text-brand-600">{name}</p>
             <p className="text-xs text-surface-400 mt-0.5">
               Founder – {business}
             </p>

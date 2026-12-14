@@ -237,7 +237,7 @@ export default function AdminServices() {
         message="delete this service"
       >
         {popUp && (
-          <div className="flex gap-3">
+          <div className="flex items-center justify-center gap-5">
             <Link
               onClick={() => setPopUp(false)}
               className="btn-secondary justify-center"

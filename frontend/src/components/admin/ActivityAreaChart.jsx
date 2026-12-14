@@ -23,9 +23,9 @@ const RANGES = [
 ];
 
 const SERIES = [
-  { key: "users", name: "Users", color: "#0de406" }, // green
+  { key: "users", name: "Users", color: "#37dbfc" }, // brand blue 
   { key: "requests", name: "Requests", color: "#ff6ab7" }, // purple
-  { key: "bookings", name: "Bookings", color: "#37dbfc" }, // brand blue
+  { key: "bookings", name: "Bookings", color: "#0de406" }, // green
 ];
 
 // "2026-05-10" -> "10 May". Appending T00:00:00 avoids the UTC off-by-one-day bug.
